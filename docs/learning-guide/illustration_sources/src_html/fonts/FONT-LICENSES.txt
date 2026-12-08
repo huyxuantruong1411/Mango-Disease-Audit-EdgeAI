@@ -1,0 +1,3 @@
+Inter — Copyright The Inter Project Authors (https://github.com/rsms/inter). Licensed under the SIL Open Font License 1.1.
+DejaVu Sans Mono — Bitstream Vera / DejaVu fonts licence (free to use, modify and redistribute with the licence text).
+These font files are bundled only so that the HTML sources render identically on any machine.

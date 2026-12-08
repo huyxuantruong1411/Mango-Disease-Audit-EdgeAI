@@ -135,6 +135,12 @@ clearing a 3% frame border margin, and applying morphological closing ($7\times7
   <p><em>Figure 5: Step-by-step hybrid HSV saturation and CIE-LAB chroma ROI segmentation pipeline.</em></p>
 </div>
 
+<!-- BEGIN illustration F06 -->
+![Intermediate maps of the leaf-segmentation algorithm and a 9×9 morphology illustration.](learning-guide/assets/en/F06_roi_segmentation_steps.png)
+
+*Figure 6. Salience 0.60·S + 1.25·Chroma → Otsu threshold → studio-background removal → closing/opening → largest connected component.*
+<!-- END illustration F06 -->
+
 ### 2.2 Three Conditional Optical Restoration Gates (`apply_adaptive_quality_preprocessing`)
 
 All three restoration gates are conditioned on physical measurements evaluated strictly inside $M_{\text{fg}}$:
@@ -193,6 +199,12 @@ If foreground contrast is compressed ($\sigma(L^{\ast}) < 38.0$ or $P(95) - P(5)
   <p><em>Figure 6: Quality-gated optical preprocessing visual and quantitative proof.</em></p>
 </div>
 
+<!-- BEGIN illustration F07 -->
+![Three quality gates with worked numbers, real code outputs and the Table 5 chart.](learning-guide/assets/en/F07_quality_gates_three.png)
+
+*Figure 7. Noise (MAD, thresholds 5.5/10), glare (V>238 & S<38, 0.3–22%), contrast (std L*<38 or P95−P5<132) — check first, process later.*
+<!-- END illustration F07 -->
+
 ---
 
 ## 3. Pillar III: Shared-Sobel Seven-Branch Feature Engine and `BlockPCACompressor` (`src/mango_edge_cv/features.py`, `models.py`)
@@ -221,6 +233,12 @@ $$
   <p><em>Figure 7: Visual maps of the seven complementary feature branches extracted on a symptomatic mango leaf.</em></p>
 </div>
 
+<!-- BEGIN illustration F10 -->
+![HOG steps with a 3×3 Sobel example, real orientation sticks per cell and an L2-Hys example.](learning-guide/assets/en/F10_hog_edges_walkthrough.png)
+
+*Figure 10. Sobel → 9-orientation voting → 16×16 cells → 2×2 blocks (49 blocks × 36 = 1,764) → L2-Hys.*
+<!-- END illustration F10 -->
+
 ### 3.2 Energy-Balanced Block-PCA Subspace Projection (`BlockPCACompressor`)
 
 Partitioning raw features $\mathbf{x}$ into the 239D chromatic-texture-quality block and the 1,764D spatial gradient block:
@@ -239,6 +257,12 @@ $$
   <img src="../results/figures/Fig08_BlockPCA_Dimensionality_Dilution_Solution.png" width="94%" alt="Figure 8: Block-PCA Solution" />
   <p><em>Figure 8: Block-PCA dimensionality dilution and energy balancing solution.</em></p>
 </div>
+
+<!-- BEGIN illustration F12 -->
+![Energy bars, Block-PCA flow, PCA intuition and the ablation chart.](learning-guide/assets/en/F12_block_pca_balance.png)
+
+*Figure 12. HOG holds 88% of dimensions; compress it alone 1,764 → 64 and balance energy with factor 0.45; ablation evidence M2/M4/M9/M10.*
+<!-- END illustration F12 -->
 
 ---
 

@@ -1,0 +1,93 @@
+table,row,column,v5_locked,v8_rerun,delta
+Table3_Progressive_Ablation_Study,M3. HSV + Vectorized Sobel HOG (OvR LR) | 1816,3-Fold Train Group-CV F1,0.7692 ± 0.0441,0.7751 ± 0.0480,
+Table3_Progressive_Ablation_Study,M3. HSV + Vectorized Sobel HOG (OvR LR) | 1816,Test Acc (%),83.4,83.68,+0.28
+Table3_Progressive_Ablation_Study,M3. HSV + Vectorized Sobel HOG (OvR LR) | 1816,Macro-Precision,0.8526,0.8565,+0.0039
+Table3_Progressive_Ablation_Study,M3. HSV + Vectorized Sobel HOG (OvR LR) | 1816,Macro-Recall,0.781,0.7831,+0.0021
+Table3_Progressive_Ablation_Study,M3. HSV + Vectorized Sobel HOG (OvR LR) | 1816,Test Macro-F1,0.7823,0.7849,+0.0026
+Table3_Progressive_Ablation_Study,M3. HSV + Vectorized Sobel HOG (OvR LR) | 1816,95% Bootstrap CI,"[0.7475, 0.8172]","[0.7487, 0.8209]",
+Table3_Progressive_Ablation_Study,M5. M4 + CIE LAB Color Space | 1901,Estimated Relative Latency (proxy),1.34x,1.30x,
+Table3_Progressive_Ablation_Study,M6. M5 + 5-Patch Spatial Moments | 1946,3-Fold Train Group-CV F1,0.8907 ± 0.0344,0.8898 ± 0.0342,
+Table3_Progressive_Ablation_Study,M7a. M6 + Specular Glare Inpainting Only | 1946,Estimated Relative Latency (proxy),2.58x,2.59x,
+Table3_Progressive_Ablation_Study,M7b. M6 + CLAHE Contrast Only | 1946,Estimated Relative Latency (proxy),1.70x,1.67x,
+Table3_Progressive_Ablation_Study,M7c. M6 + Morphological Top/Black-Hat On | 1946,Estimated Relative Latency (proxy),2.06x,2.04x,
+Table3_Progressive_Ablation_Study,M7d. M6 + Quality-Gated Conditional Prep | 1946,Estimated Relative Latency (proxy),1.60x,1.63x,
+Table3_Progressive_Ablation_Study,M8. M7d + Image Quality Vector q | 1953,Estimated Relative Latency (proxy),1.67x,1.66x,
+Table3_Progressive_Ablation_Study,M9. M8 + Multi-Grid Chromatic-Texture (M | 2003,Estimated Relative Latency (proxy),1.87x,1.89x,
+Table3_Progressive_Ablation_Study,M10. M9 + Block-PCA Compression (Propose | 303,Estimated Relative Latency (proxy),1.85x,1.83x,
+Table3_Progressive_Ablation_Study,M11. M10 on Segmented Organ ROI (No-BG A | 303,3-Fold Train Group-CV F1,0.9375 ± 0.0078,0.9377 ± 0.0090,
+Table3_Progressive_Ablation_Study,M11. M10 on Segmented Organ ROI (No-BG A | 303,Macro-Precision,0.9537,0.9555,+0.0018
+Table3_Progressive_Ablation_Study,M11. M10 on Segmented Organ ROI (No-BG A | 303,Macro-Recall,0.957,0.9572,+0.0002
+Table3_Progressive_Ablation_Study,M11. M10 on Segmented Organ ROI (No-BG A | 303,Test Macro-F1,0.9549,0.9559,+0.001
+Table3_Progressive_Ablation_Study,M11. M10 on Segmented Organ ROI (No-BG A | 303,95% Bootstrap CI,"[0.9363, 0.9715]","[0.9382, 0.9718]",
+Table4_Confidence_Gated_and_Calibration,Confidence-Gated (tau=0.75) | 0.75,Stage-2 Routed Samples (%),2.23,2.37,+0.14
+Table4_Confidence_Gated_and_Calibration,Confidence-Gated (tau=0.75) | 0.75,Calibration ECE,0.012,0.0121,+0.0001
+Table4_Confidence_Gated_and_Calibration,Full Stage-2 Ensemble | 1.0,Calibration ECE,0.0387,0.0386,-0.0001
+Table6_Fair_EndToEnd_CPU_Benchmark,Proposed Stage-1 Only (HSV/LAB+LBP+5Patc | <0.02M (480.2 KB),End-to-End Mean (ms/img),21.58,27.66,+6.08
+Table6_Fair_EndToEnd_CPU_Benchmark,Proposed Stage-1 Only (HSV/LAB+LBP+5Patc | <0.02M (480.2 KB),End-to-End p50 (ms),20.43,26.42,+5.99
+Table6_Fair_EndToEnd_CPU_Benchmark,Proposed Stage-1 Only (HSV/LAB+LBP+5Patc | <0.02M (480.2 KB),End-to-End p95 (ms),32.47,37.96,+5.49
+Table6_Fair_EndToEnd_CPU_Benchmark,Proposed Stage-1 Only (HSV/LAB+LBP+5Patc | <0.02M (480.2 KB),Throughput (img/s),46.3,36.2,-10.1
+Table6_Fair_EndToEnd_CPU_Benchmark,Proposed Stage-1 Only (HSV/LAB+LBP+5Patc | <0.02M (480.2 KB),Process RSS RAM (MB),1859.4,2068.6,+209.2
+Table6_Fair_EndToEnd_CPU_Benchmark,Proposed Stage-1 Only (HSV/LAB+LBP+5Patc | <0.02M (480.2 KB),External MLDID Zero-Shot Acc (%),42.63,,+nan
+Table6_Fair_EndToEnd_CPU_Benchmark,Proposed Stage-1 Only (HSV/LAB+LBP+5Patc | <0.02M (480.2 KB),External MLDID Zero-Shot Macro-F1,0.4395,,+nan
+Table6_Fair_EndToEnd_CPU_Benchmark,Proposed Stage-1 Only (HSV/LAB+LBP+5Patc | <0.02M (480.2 KB),External samples,3000,,+nan
+Table6_Fair_EndToEnd_CPU_Benchmark,Proposed Stage-1 Only (HSV/LAB+LBP+5Patc | <0.02M (480.2 KB),External shared classes,5,,+nan
+Table6_Fair_EndToEnd_CPU_Benchmark,Proposed Stage-1 Only (HSV/LAB+LBP+5Patc | <0.02M (480.2 KB),Status,SUCCESS,,
+Table6_Fair_EndToEnd_CPU_Benchmark,Proposed Two-Stage Confidence-Gated (tau | <0.05M (4.0 MB),Params / Disk Size,<0.05M (4.0 MB),<0.05M (4019.7 KB),
+Table6_Fair_EndToEnd_CPU_Benchmark,Proposed Two-Stage Confidence-Gated (tau | <0.05M (4.0 MB),End-to-End Mean (ms/img),21.74,27.83,+6.09
+Table6_Fair_EndToEnd_CPU_Benchmark,Proposed Two-Stage Confidence-Gated (tau | <0.05M (4.0 MB),End-to-End p50 (ms),20.58,26.54,+5.96
+Table6_Fair_EndToEnd_CPU_Benchmark,Proposed Two-Stage Confidence-Gated (tau | <0.05M (4.0 MB),End-to-End p95 (ms),32.93,38.37,+5.44
+Table6_Fair_EndToEnd_CPU_Benchmark,Proposed Two-Stage Confidence-Gated (tau | <0.05M (4.0 MB),Throughput (img/s),46.0,35.9,-10.1
+Table6_Fair_EndToEnd_CPU_Benchmark,Proposed Two-Stage Confidence-Gated (tau | <0.05M (4.0 MB),Process RSS RAM (MB),1859.4,2068.6,+209.2
+Table6_Fair_EndToEnd_CPU_Benchmark,Proposed Two-Stage Confidence-Gated (tau | <0.05M (4.0 MB),External MLDID Zero-Shot Acc (%),42.63,,+nan
+Table6_Fair_EndToEnd_CPU_Benchmark,Proposed Two-Stage Confidence-Gated (tau | <0.05M (4.0 MB),External MLDID Zero-Shot Macro-F1,0.4395,,+nan
+Table6_Fair_EndToEnd_CPU_Benchmark,Proposed Two-Stage Confidence-Gated (tau | <0.05M (4.0 MB),Best Val Macro-F1,0.9817,,+nan
+Table6_Fair_EndToEnd_CPU_Benchmark,Proposed Two-Stage Confidence-Gated (tau | <0.05M (4.0 MB),External samples,3000,,+nan
+Table6_Fair_EndToEnd_CPU_Benchmark,Proposed Two-Stage Confidence-Gated (tau | <0.05M (4.0 MB),External shared classes,5,,+nan
+Table6_Fair_EndToEnd_CPU_Benchmark,Proposed Two-Stage Confidence-Gated (tau | <0.05M (4.0 MB),Status,SUCCESS,,
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned mobilenet_v3_small (End | 1.53M (5.9 MB),Group-Split Acc (%),99.86,100.0,+0.14
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned mobilenet_v3_small (End | 1.53M (5.9 MB),Group-Split Macro-F1,0.9986,1.0,+0.0014
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned mobilenet_v3_small (End | 1.53M (5.9 MB),95% Bootstrap CI,"[0.9966, 1.0000]","[1.0000, 1.0000]",
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned mobilenet_v3_small (End | 1.53M (5.9 MB),End-to-End Mean (ms/img),48.7,16.69,-32.01
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned mobilenet_v3_small (End | 1.53M (5.9 MB),End-to-End p50 (ms),26.78,15.89,-10.89
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned mobilenet_v3_small (End | 1.53M (5.9 MB),End-to-End p95 (ms),133.52,19.6,-113.9
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned mobilenet_v3_small (End | 1.53M (5.9 MB),Throughput (img/s),20.5,59.9,+39.4
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned mobilenet_v3_small (End | 1.53M (5.9 MB),Process RSS RAM (MB),1356.9,2099.9,+743
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned mobilenet_v3_small (End | 1.53M (5.9 MB),External MLDID Zero-Shot Acc (%),50.73,47.27,-3.46
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned mobilenet_v3_small (End | 1.53M (5.9 MB),External MLDID Zero-Shot Macro-F1,0.544,0.5113,-0.0327
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned mobilenet_v3_small (End | 1.53M (5.9 MB),Best Val Macro-F1,0.9987,0.9981,-0.0006
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned mobilenet_v3_small (End | 1.53M (5.9 MB),Best Epoch,5.0,6.0,+1
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned mobilenet_v3_small (End | 1.53M (5.9 MB),External samples,3000,3000.0,+0
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned mobilenet_v3_small (End | 1.53M (5.9 MB),External shared classes,5,5.0,+0
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned mobilenet_v2 (End-to-En | 2.23M (8.8 MB),End-to-End Mean (ms/img),56.42,63.4,+6.98
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned mobilenet_v2 (End-to-En | 2.23M (8.8 MB),End-to-End p50 (ms),41.18,38.93,-2.25
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned mobilenet_v2 (End-to-En | 2.23M (8.8 MB),End-to-End p95 (ms),117.99,125.95,+7.96
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned mobilenet_v2 (End-to-En | 2.23M (8.8 MB),Throughput (img/s),17.7,15.8,-1.9
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned mobilenet_v2 (End-to-En | 2.23M (8.8 MB),Process RSS RAM (MB),1359.8,2099.5,+739.7
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned mobilenet_v2 (End-to-En | 2.23M (8.8 MB),External MLDID Zero-Shot Acc (%),53.93,55.6,+1.67
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned mobilenet_v2 (End-to-En | 2.23M (8.8 MB),External MLDID Zero-Shot Macro-F1,0.5591,0.59,+0.0309
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned mobilenet_v2 (End-to-En | 2.23M (8.8 MB),External samples,3000,3000.0,+0
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned mobilenet_v2 (End-to-En | 2.23M (8.8 MB),External shared classes,5,5.0,+0
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned resnet50 (End-to-End CP | 23.52M (90.0 MB),Group-Split Acc (%),99.86,99.72,-0.14
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned resnet50 (End-to-End CP | 23.52M (90.0 MB),Group-Split Macro-F1,0.9985,0.9972,-0.0013
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned resnet50 (End-to-End CP | 23.52M (90.0 MB),95% Bootstrap CI,"[0.9958, 1.0000]","[0.9924, 1.0000]",
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned resnet50 (End-to-End CP | 23.52M (90.0 MB),End-to-End Mean (ms/img),272.04,253.23,-18.81
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned resnet50 (End-to-End CP | 23.52M (90.0 MB),End-to-End p50 (ms),210.88,187.52,-23.36
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned resnet50 (End-to-End CP | 23.52M (90.0 MB),End-to-End p95 (ms),682.54,627.65,-54.89
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned resnet50 (End-to-End CP | 23.52M (90.0 MB),Throughput (img/s),3.7,3.9,+0.2
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned resnet50 (End-to-End CP | 23.52M (90.0 MB),Process RSS RAM (MB),1668.9,2102.6,+433.7
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned resnet50 (End-to-End CP | 23.52M (90.0 MB),External MLDID Zero-Shot Acc (%),63.97,52.4,-11.57
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned resnet50 (End-to-End CP | 23.52M (90.0 MB),External MLDID Zero-Shot Macro-F1,0.658,0.5386,-0.1194
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned resnet50 (End-to-End CP | 23.52M (90.0 MB),External samples,3000,3000.0,+0
+Table6_Fair_EndToEnd_CPU_Benchmark,Transfer-Learned resnet50 (End-to-End CP | 23.52M (90.0 MB),External shared classes,5,5.0,+0
+Table7_External_Dataset_Validation,Canonical-pose in-domain Group-Split Tes | Same source/target transform; ,Accuracy (%),96.04,97.36,+1.32
+Table7_External_Dataset_Validation,Canonical-pose in-domain Group-Split Tes | Same source/target transform; ,Balanced Acc (%),95.68,97.24,+1.56
+Table7_External_Dataset_Validation,Canonical-pose in-domain Group-Split Tes | Same source/target transform; ,Macro-F1,0.9589,0.9726,+0.0137
+Table7_External_Dataset_Validation,Canonical-pose in-domain Group-Split Tes | Same source/target transform; ,95% Bootstrap CI,"[0.9394, 0.9762]","[0.9568, 0.9868]",
+Table7_External_Dataset_Validation,MLDID Canonical-pose Zero-Shot | No target stats used; PCA-axis,Accuracy (%),42.63,41.17,-1.46
+Table7_External_Dataset_Validation,MLDID Canonical-pose Zero-Shot | No target stats used; PCA-axis,Balanced Acc (%),42.63,41.17,-1.46
+Table7_External_Dataset_Validation,MLDID Canonical-pose Zero-Shot | No target stats used; PCA-axis,Macro-F1,0.4395,0.4276,-0.0119
+Table7_External_Dataset_Validation,MLDID Canonical-pose Zero-Shot | No target stats used; PCA-axis,95% Bootstrap CI,"[0.4247, 0.4527]","[0.4136, 0.4406]",
+Table7_External_Dataset_Validation,MLDID Canonical-pose + CORAL | Transductive; unsupervised cov,Accuracy (%),31.43,31.03,-0.4
+Table7_External_Dataset_Validation,MLDID Canonical-pose + CORAL | Transductive; unsupervised cov,Balanced Acc (%),31.43,31.03,-0.4
+Table7_External_Dataset_Validation,MLDID Canonical-pose + CORAL | Transductive; unsupervised cov,Macro-F1,0.3274,0.3208,-0.0066
+Table7_External_Dataset_Validation,MLDID Canonical-pose + CORAL | Transductive; unsupervised cov,95% Bootstrap CI,"[0.3121, 0.3424]","[0.3058, 0.3355]",

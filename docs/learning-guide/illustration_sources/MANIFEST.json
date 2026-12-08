@@ -1,0 +1,691 @@
+{
+ "pack": "mango-edge-ai illustration pack",
+ "version": "1.0",
+ "default_snapshot": "v5_locked",
+ "languages": [
+  "vi",
+  "en"
+ ],
+ "figures": [
+  {
+   "id": "F01",
+   "file": "F01_pipeline_one_image.png",
+   "chapter": "01",
+   "replaces_learning_guide_svg": "01_architecture.svg",
+   "numbers_depend_on_snapshot": true,
+   "alt_snapshot_file": "figures_alt_v8_rerun/<lang>/F01_pipeline_one_image.png",
+   "source_data": "Table 4, Table 6; code: preprocessing, features, models",
+   "title": {
+    "vi": "Pipeline: từ ảnh lá đến nhãn bệnh",
+    "en": "Pipeline: from a leaf photo to a disease label"
+   },
+   "caption": {
+    "vi": "Hình 1. Một ảnh đi qua hệ thống: chuẩn hóa → tách lá + 3 cổng chất lượng → 7 nhánh đặc trưng (2,003 D) → Block-PCA (303 D) → Stage 1 → cổng tin cậy → Stage 2 (nếu cần).",
+    "en": "Figure 1. One image through the system: standardise → leaf ROI + 3 quality gates → 7 feature branches (2,003 D) → Block-PCA (303 D) → Stage 1 → confidence gate → Stage 2 (if needed)."
+   },
+   "alt": {
+    "vi": "Sơ đồ bảy bước từ ảnh lá xoài đến nhãn bệnh, kèm kích thước dữ liệu ở từng bước.",
+    "en": "Seven-step diagram from a mango-leaf photo to a disease label with data shapes at each step."
+   },
+   "html_source": {
+    "vi": "src_html/F01_pipeline_one_image.vi.html",
+    "en": "src_html/F01_pipeline_one_image.en.html"
+   },
+   "target_chapter_files": {
+    "vi": "docs/learning-guide/vi/01_BAI_TOAN_VA_KIEN_TRUC.md",
+    "en": "docs/learning-guide/en/01_PROBLEM_AND_ARCHITECTURE.md"
+   },
+   "extra_placement": "Root README (hero image of the 'Visual guide' section)",
+   "md5": {
+    "vi": "5a55bb3028edd25a46c7d4c9d0995917",
+    "en": "1bdbf176f96b99dd80ecf5e21e1e1213"
+   }
+  },
+  {
+   "id": "F02",
+   "file": "F02_scope_is_and_is_not.png",
+   "chapter": "01",
+   "replaces_learning_guide_svg": null,
+   "numbers_depend_on_snapshot": true,
+   "alt_snapshot_file": "figures_alt_v8_rerun/<lang>/F02_scope_is_and_is_not.png",
+   "source_data": "Learning-guide README terminology policy; Table 6 (RSS)",
+   "title": {
+    "vi": "Dự án này là gì — và không phải là gì",
+    "en": "What this project is — and is not"
+   },
+   "caption": {
+    "vi": "Hình 2. Bảy cặp phát biểu 'là / không phải' giúp dùng từ chính xác khi thuyết minh.",
+    "en": "Figure 2. Seven 'is / is not' statement pairs for precise wording during the defense."
+   },
+   "alt": {
+    "vi": "Bảng hai cột đối chiếu những điều dự án là và không phải.",
+    "en": "Two-column table contrasting what the project is and is not."
+   },
+   "html_source": {
+    "vi": "src_html/F02_scope_is_and_is_not.vi.html",
+    "en": "src_html/F02_scope_is_and_is_not.en.html"
+   },
+   "target_chapter_files": {
+    "vi": "docs/learning-guide/vi/01_BAI_TOAN_VA_KIEN_TRUC.md",
+    "en": "docs/learning-guide/en/01_PROBLEM_AND_ARCHITECTURE.md"
+   },
+   "extra_placement": null,
+   "md5": {
+    "vi": "5f66729e657c32f6d23f53b9f5d68725",
+    "en": "b4e6c522e1deb395e09abdcbf393fe5e"
+   }
+  },
+  {
+   "id": "F03",
+   "file": "F03_phash_hsv_same_leaf.png",
+   "chapter": "02",
+   "replaces_learning_guide_svg": null,
+   "numbers_depend_on_snapshot": false,
+   "alt_snapshot_file": null,
+   "source_data": "Real repo code on synthetic leaves (audit.compute_phash_and_hsv_signature)",
+   "title": {
+    "vi": "Làm sao máy nhận ra 'cùng một chiếc lá': pHash + HSV",
+    "en": "How the machine spots 'the same leaf': pHash + HSV"
+   },
+   "caption": {
+    "vi": "Hình 3. pHash 64 bit (khoảng cách Hamming ≤ 6) và histogram màu HSV (cosine ≥ 0.992); luật OR nối hai ảnh nếu một trong hai đạt ngưỡng.",
+    "en": "Figure 3. 64-bit pHash (Hamming distance ≤ 6) and HSV colour histogram (cosine ≥ 0.992); the OR rule links two images if either passes."
+   },
+   "alt": {
+    "vi": "Các bước tạo pHash và histogram HSV, kèm bảng so sánh năm biến thể của một chiếc lá.",
+    "en": "Steps of pHash and the HSV histogram with a table comparing five variants of one leaf."
+   },
+   "html_source": {
+    "vi": "src_html/F03_phash_hsv_same_leaf.vi.html",
+    "en": "src_html/F03_phash_hsv_same_leaf.en.html"
+   },
+   "target_chapter_files": {
+    "vi": "docs/learning-guide/vi/02_DU_LIEU_AUDIT_VA_CHIA_TAP.md",
+    "en": "docs/learning-guide/en/02_DATA_AUDIT_AND_SPLITTING.md"
+   },
+   "extra_placement": "docs/DATASET_PREPARATION.md (specimen audit section)",
+   "md5": {
+    "vi": "2b57b43aa7b60ea56ccc98b00261f73e",
+    "en": "4966d82fa8b8f0f8beed4ce347043ee6"
+   }
+  },
+  {
+   "id": "F04",
+   "file": "F04_specimen_graph_groups.png",
+   "chapter": "02",
+   "replaces_learning_guide_svg": null,
+   "numbers_depend_on_snapshot": true,
+   "alt_snapshot_file": "figures_alt_v8_rerun/<lang>/F04_specimen_graph_groups.png",
+   "source_data": "Table 1; toy graph",
+   "title": {
+    "vi": "Từ cặp ảnh tới nhóm mẫu vật",
+    "en": "From image pairs to specimen groups"
+   },
+   "caption": {
+    "vi": "Hình 4. Đồ thị ảnh giống nhau → thành phần liên thông = nhóm specimen; dữ liệu thật: 4,000 ảnh còn 2,554 nhóm (Table 1).",
+    "en": "Figure 4. Graph of similar images → connected components = specimen groups; real data: 4,000 images collapse to 2,554 groups (Table 1)."
+   },
+   "alt": {
+    "vi": "Đồ thị giả lập với DFS và biểu đồ thanh số nhóm thật theo từng lớp bệnh.",
+    "en": "Toy graph with DFS and a bar chart of real group counts per disease class."
+   },
+   "html_source": {
+    "vi": "src_html/F04_specimen_graph_groups.vi.html",
+    "en": "src_html/F04_specimen_graph_groups.en.html"
+   },
+   "target_chapter_files": {
+    "vi": "docs/learning-guide/vi/02_DU_LIEU_AUDIT_VA_CHIA_TAP.md",
+    "en": "docs/learning-guide/en/02_DATA_AUDIT_AND_SPLITTING.md"
+   },
+   "extra_placement": null,
+   "md5": {
+    "vi": "d885501635764d90b8da3228bc458ea5",
+    "en": "7f5428bafba9a07622d5ef72787afa59"
+   }
+  },
+  {
+   "id": "F05",
+   "file": "F05_split_protocol_group_kfold.png",
+   "chapter": "02",
+   "replaces_learning_guide_svg": "02_audit_split.svg",
+   "numbers_depend_on_snapshot": false,
+   "alt_snapshot_file": null,
+   "source_data": "results/manifests/manifest_MANGO_audited.csv (fold sizes); Table 1 (39.0% / 0.0%)",
+   "title": {
+    "vi": "Chia dữ liệu theo nhóm specimen",
+    "en": "Splitting by specimen group"
+   },
+   "caption": {
+    "vi": "Hình 5. Random split gây rò rỉ (39.0%); StratifiedGroupKFold giữ mỗi nhóm trong một tập (0.0%); và bảng 'ai học từ tập nào'.",
+    "en": "Figure 5. Random split leaks (39.0%); StratifiedGroupKFold keeps each group in one split (0.0%); plus a table of which component learns from which split."
+   },
+   "alt": {
+    "vi": "So sánh random split và group split, kích thước năm fold, và bảng thành phần nào fit trên tập nào.",
+    "en": "Random vs group split, the five fold sizes, and which component is fitted on which split."
+   },
+   "html_source": {
+    "vi": "src_html/F05_split_protocol_group_kfold.vi.html",
+    "en": "src_html/F05_split_protocol_group_kfold.en.html"
+   },
+   "target_chapter_files": {
+    "vi": "docs/learning-guide/vi/02_DU_LIEU_AUDIT_VA_CHIA_TAP.md",
+    "en": "docs/learning-guide/en/02_DATA_AUDIT_AND_SPLITTING.md"
+   },
+   "extra_placement": "docs/DATASET_PREPARATION.md",
+   "md5": {
+    "vi": "087a5b3f70fe7af68ecd5e76ccaa142f",
+    "en": "2dc88383bbd1bd5d59e9d301b0ca7054"
+   }
+  },
+  {
+   "id": "F06",
+   "file": "F06_roi_segmentation_steps.png",
+   "chapter": "03",
+   "replaces_learning_guide_svg": null,
+   "numbers_depend_on_snapshot": false,
+   "alt_snapshot_file": null,
+   "source_data": "Real repo code on a synthetic leaf (preprocessing.segment_plant_organ_roi)",
+   "title": {
+    "vi": "Tách lá khỏi nền — từng bước",
+    "en": "Separating the leaf from the background"
+   },
+   "caption": {
+    "vi": "Hình 6. Điểm nổi bật 0.60·S + 1.25·Chroma → ngưỡng Otsu → loại nền studio → closing/opening → thành phần liên thông lớn nhất.",
+    "en": "Figure 6. Salience 0.60·S + 1.25·Chroma → Otsu threshold → studio-background removal → closing/opening → largest connected component."
+   },
+   "alt": {
+    "vi": "Các bản đồ trung gian của thuật toán tách lá và minh họa phép hình thái trên lưới 9×9.",
+    "en": "Intermediate maps of the leaf-segmentation algorithm and a 9×9 morphology illustration."
+   },
+   "html_source": {
+    "vi": "src_html/F06_roi_segmentation_steps.vi.html",
+    "en": "src_html/F06_roi_segmentation_steps.en.html"
+   },
+   "target_chapter_files": {
+    "vi": "docs/learning-guide/vi/03_XU_LY_ANH_VA_QUALITY_GATE.md",
+    "en": "docs/learning-guide/en/03_IMAGE_PREPROCESSING_AND_QUALITY_GATES.md"
+   },
+   "extra_placement": "docs/METHODOLOGY_AND_MATH.md (ROI section)",
+   "md5": {
+    "vi": "2bb47c25bfb40474e0f1c8723a748214",
+    "en": "88b9808ea284497671d8af9efb8f18c6"
+   }
+  },
+  {
+   "id": "F07",
+   "file": "F07_quality_gates_three.png",
+   "chapter": "03",
+   "replaces_learning_guide_svg": "03_quality_gates.svg",
+   "numbers_depend_on_snapshot": true,
+   "alt_snapshot_file": "figures_alt_v8_rerun/<lang>/F07_quality_gates_three.png",
+   "source_data": "Table 5; real repo code on synthetic leaves",
+   "title": {
+    "vi": "Ba cổng chất lượng ảnh",
+    "en": "Three image-quality gates"
+   },
+   "caption": {
+    "vi": "Hình 7. Nhiễu (MAD, ngưỡng 5.5/10), lóa (V>238 & S<38, 0.3–22%), tương phản (std L*<38 hoặc P95−P5<132) — kiểm tra trước, xử lý sau.",
+    "en": "Figure 7. Noise (MAD, thresholds 5.5/10), glare (V>238 & S<38, 0.3–22%), contrast (std L*<38 or P95−P5<132) — check first, process later."
+   },
+   "alt": {
+    "vi": "Ba cổng chất lượng với ví dụ số, kết quả thật của code và biểu đồ Table 5.",
+    "en": "Three quality gates with worked numbers, real code outputs and the Table 5 chart."
+   },
+   "html_source": {
+    "vi": "src_html/F07_quality_gates_three.vi.html",
+    "en": "src_html/F07_quality_gates_three.en.html"
+   },
+   "target_chapter_files": {
+    "vi": "docs/learning-guide/vi/03_XU_LY_ANH_VA_QUALITY_GATE.md",
+    "en": "docs/learning-guide/en/03_IMAGE_PREPROCESSING_AND_QUALITY_GATES.md"
+   },
+   "extra_placement": "docs/METHODOLOGY_AND_MATH.md (quality gate section)",
+   "md5": {
+    "vi": "692fbc8d84f0435537015d7f4bf69062",
+    "en": "4d66da2b87272ba1ef9ae0c87ae6641a"
+   }
+  },
+  {
+   "id": "F08",
+   "file": "F08_seven_branches_ledger.png",
+   "chapter": "04",
+   "replaces_learning_guide_svg": "04_feature_dimensions.svg",
+   "numbers_depend_on_snapshot": false,
+   "alt_snapshot_file": null,
+   "source_data": "config.FEATURE_BRANCH_DIMS; features.py",
+   "title": {
+    "vi": "Bảy nhánh đặc trưng → 2,003 chiều",
+    "en": "Seven feature branches → 2,003 dimensions"
+   },
+   "caption": {
+    "vi": "Hình 8. Sổ cái chiều: 52+57+28+45+7+50 = 239; cộng HOG 1,764 = 2,003.",
+    "en": "Figure 8. Dimension ledger: 52+57+28+45+7+50 = 239; plus HOG 1,764 = 2,003."
+   },
+   "alt": {
+    "vi": "Bảng bảy nhánh với hình minh họa nhỏ và thanh tỷ lệ cho 2,003 chiều.",
+    "en": "Table of the seven branches with small visuals and a proportion bar for 2,003 dimensions."
+   },
+   "html_source": {
+    "vi": "src_html/F08_seven_branches_ledger.vi.html",
+    "en": "src_html/F08_seven_branches_ledger.en.html"
+   },
+   "target_chapter_files": {
+    "vi": "docs/learning-guide/vi/04_TRICH_XUAT_DAC_TRUNG.md",
+    "en": "docs/learning-guide/en/04_FEATURE_EXTRACTION.md"
+   },
+   "extra_placement": "Root README (feature extraction section)",
+   "md5": {
+    "vi": "0ca553de1a285093fe87ec213752f554",
+    "en": "dc0e17a7413d1b2551de9cbd0bd29760"
+   }
+  },
+  {
+   "id": "F09",
+   "file": "F09_lbp_texture_walkthrough.png",
+   "chapter": "04",
+   "replaces_learning_guide_svg": null,
+   "numbers_depend_on_snapshot": false,
+   "alt_snapshot_file": null,
+   "source_data": "features._lbp_code, _LBP_RIU2_LUT, fast_vectorized_lbp_28d",
+   "title": {
+    "vi": "LBP: đọc kết cấu bằng cách so sánh hàng xóm",
+    "en": "LBP: reading texture by comparing neighbours"
+   },
+   "caption": {
+    "vi": "Hình 9. Vùng 3×3 → mã 8 bit → rút gọn riu2 còn 10 nhóm → histogram 28 chiều (10+10+8).",
+    "en": "Figure 9. 3×3 patch → 8-bit code → riu2 reduction to 10 bins → 28-dimensional histogram (10+10+8)."
+   },
+   "alt": {
+    "vi": "Ví dụ tính LBP trên vùng 3×3, bản đồ LBP thật và cấu thành 28 chiều.",
+    "en": "LBP worked example on a 3×3 patch, a real LBP map and the 28-dimension composition."
+   },
+   "html_source": {
+    "vi": "src_html/F09_lbp_texture_walkthrough.vi.html",
+    "en": "src_html/F09_lbp_texture_walkthrough.en.html"
+   },
+   "target_chapter_files": {
+    "vi": "docs/learning-guide/vi/04_TRICH_XUAT_DAC_TRUNG.md",
+    "en": "docs/learning-guide/en/04_FEATURE_EXTRACTION.md"
+   },
+   "extra_placement": null,
+   "md5": {
+    "vi": "04b1c3e8728a52b7ce6c8f59a56deb07",
+    "en": "7fb2f3920a203443a56eab597fe7fdc6"
+   }
+  },
+  {
+   "id": "F10",
+   "file": "F10_hog_edges_walkthrough.png",
+   "chapter": "04",
+   "replaces_learning_guide_svg": null,
+   "numbers_depend_on_snapshot": false,
+   "alt_snapshot_file": null,
+   "source_data": "features.compute_hog_128",
+   "title": {
+    "vi": "HOG: mô tả hướng của đường biên",
+    "en": "HOG: describing edge directions"
+   },
+   "caption": {
+    "vi": "Hình 10. Sobel → bỏ phiếu 9 hướng → ô 16×16 → khối 2×2 (49 khối × 36 = 1,764) → L2-Hys.",
+    "en": "Figure 10. Sobel → 9-orientation voting → 16×16 cells → 2×2 blocks (49 blocks × 36 = 1,764) → L2-Hys."
+   },
+   "alt": {
+    "vi": "Các bước HOG với ví dụ Sobel 3×3, que hướng thật trên mỗi ô và ví dụ chuẩn hóa L2-Hys.",
+    "en": "HOG steps with a 3×3 Sobel example, real orientation sticks per cell and an L2-Hys example."
+   },
+   "html_source": {
+    "vi": "src_html/F10_hog_edges_walkthrough.vi.html",
+    "en": "src_html/F10_hog_edges_walkthrough.en.html"
+   },
+   "target_chapter_files": {
+    "vi": "docs/learning-guide/vi/04_TRICH_XUAT_DAC_TRUNG.md",
+    "en": "docs/learning-guide/en/04_FEATURE_EXTRACTION.md"
+   },
+   "extra_placement": "docs/METHODOLOGY_AND_MATH.md (HOG section)",
+   "md5": {
+    "vi": "7c60bc8510cdf69d0206f703cc92dc4e",
+    "en": "53d5beb9dfca0a823f06754c135e7788"
+   }
+  },
+  {
+   "id": "F11",
+   "file": "F11_spatial_quality_features.png",
+   "chapter": "04",
+   "replaces_learning_guide_svg": null,
+   "numbers_depend_on_snapshot": false,
+   "alt_snapshot_file": null,
+   "source_data": "features.py (5-Patch, MGCT, quality q)",
+   "title": {
+    "vi": "Đặc trưng theo vị trí, màu-cạnh và chất lượng",
+    "en": "Position, colour-edge and quality features"
+   },
+   "caption": {
+    "vi": "Hình 11. 5-Patch (5×9 = 45 D), MGCT (5×10 = 50 D), vector chất lượng q (7 D) và cách đếm chiều của HSV/LAB.",
+    "en": "Figure 11. 5-Patch (5×9 = 45 D), MGCT (5×10 = 50 D), quality vector q (7 D) and how HSV/LAB reach their dimensions."
+   },
+   "alt": {
+    "vi": "Vị trí các vùng 5-Patch và MGCT trên ảnh 128×128, bảng bảy giá trị chất lượng.",
+    "en": "5-Patch and MGCT regions on the 128×128 image and a table of the seven quality values."
+   },
+   "html_source": {
+    "vi": "src_html/F11_spatial_quality_features.vi.html",
+    "en": "src_html/F11_spatial_quality_features.en.html"
+   },
+   "target_chapter_files": {
+    "vi": "docs/learning-guide/vi/04_TRICH_XUAT_DAC_TRUNG.md",
+    "en": "docs/learning-guide/en/04_FEATURE_EXTRACTION.md"
+   },
+   "extra_placement": null,
+   "md5": {
+    "vi": "9ae5ff64a81add37d4b494efe1d98148",
+    "en": "2783eaf07102c1cea0592a031e58112d"
+   }
+  },
+  {
+   "id": "F12",
+   "file": "F12_block_pca_balance.png",
+   "chapter": "05",
+   "replaces_learning_guide_svg": null,
+   "numbers_depend_on_snapshot": true,
+   "alt_snapshot_file": "figures_alt_v8_rerun/<lang>/F12_block_pca_balance.png",
+   "source_data": "Table 3; models.BlockPCACompressor",
+   "title": {
+    "vi": "Block-PCA: 2,003 → 303 chiều",
+    "en": "Block-PCA: 2,003 → 303 dimensions"
+   },
+   "caption": {
+    "vi": "Hình 12. HOG chiếm 88% số chiều; nén riêng 1,764 → 64, cân năng lượng bằng hệ số 0.45; bằng chứng ablation M2/M4/M9/M10.",
+    "en": "Figure 12. HOG holds 88% of dimensions; compress it alone 1,764 → 64 and balance energy with factor 0.45; ablation evidence M2/M4/M9/M10."
+   },
+   "alt": {
+    "vi": "Thanh năng lượng, sơ đồ Block-PCA, trực giác PCA và biểu đồ ablation.",
+    "en": "Energy bars, Block-PCA flow, PCA intuition and the ablation chart."
+   },
+   "html_source": {
+    "vi": "src_html/F12_block_pca_balance.vi.html",
+    "en": "src_html/F12_block_pca_balance.en.html"
+   },
+   "target_chapter_files": {
+    "vi": "docs/learning-guide/vi/05_GIAM_CHIEU_VA_PHAN_LOAI.md",
+    "en": "docs/learning-guide/en/05_DIMENSION_REDUCTION_AND_CLASSIFICATION.md"
+   },
+   "extra_placement": "Root README (Pillar III)",
+   "md5": {
+    "vi": "b4fb02bc32c18334aceef4206c1123ed",
+    "en": "e7ee08a125e8f9e8bbd8bf4ce6d4944b"
+   }
+  },
+  {
+   "id": "F13",
+   "file": "F13_temperature_scaling_ece.png",
+   "chapter": "05",
+   "replaces_learning_guide_svg": null,
+   "numbers_depend_on_snapshot": true,
+   "alt_snapshot_file": "figures_alt_v8_rerun/<lang>/F13_temperature_scaling_ece.png",
+   "source_data": "Table 4 (ECE); models.fit_and_calibrate, compute_ece_and_aurc",
+   "title": {
+    "vi": "Temperature scaling và ECE",
+    "en": "Temperature scaling and ECE"
+   },
+   "caption": {
+    "vi": "Hình 13. Nhiệt độ T làm xác suất sắc/mềm hơn (không đổi nhãn); T* chọn bằng cực tiểu NLL trên Validation; ECE đo độ khớp giữa confidence và độ đúng.",
+    "en": "Figure 13. Temperature T sharpens/softens probabilities (never the label); T* minimises NLL on Validation; ECE measures how well confidence matches accuracy."
+   },
+   "alt": {
+    "vi": "Ví dụ softmax theo nhiệt độ, đường NLL, bảng ECE giả lập và ECE thật.",
+    "en": "Softmax-with-temperature example, NLL curve, a toy ECE table and the real ECE values."
+   },
+   "html_source": {
+    "vi": "src_html/F13_temperature_scaling_ece.vi.html",
+    "en": "src_html/F13_temperature_scaling_ece.en.html"
+   },
+   "target_chapter_files": {
+    "vi": "docs/learning-guide/vi/05_GIAM_CHIEU_VA_PHAN_LOAI.md",
+    "en": "docs/learning-guide/en/05_DIMENSION_REDUCTION_AND_CLASSIFICATION.md"
+   },
+   "extra_placement": null,
+   "md5": {
+    "vi": "ea66490901f9736bf20e378a4751ca27",
+    "en": "63a6b509b64962c0da091d6f08e0ec5d"
+   }
+  },
+  {
+   "id": "F14",
+   "file": "F14_confidence_gate_walkthrough.png",
+   "chapter": "05",
+   "replaces_learning_guide_svg": "05_two_stage_gate.svg",
+   "numbers_depend_on_snapshot": true,
+   "alt_snapshot_file": "figures_alt_v8_rerun/<lang>/F14_confidence_gate_walkthrough.png",
+   "source_data": "Table 4; models._predict_from_scaled",
+   "title": {
+    "vi": "Cổng tin cậy hoạt động thế nào",
+    "en": "How the confidence gate works"
+   },
+   "caption": {
+    "vi": "Hình 14. τ = 0.65: ảnh tự tin đi đường nhanh; ảnh lưỡng lự sang Stage 2 (0.30·P₁ + 0.70·P₂); đánh đổi τ từ Table 4.",
+    "en": "Figure 14. τ = 0.65: confident images take the fast path; borderline ones go to Stage 2 (0.30·P₁ + 0.70·P₂); the τ trade-off from Table 4."
+   },
+   "alt": {
+    "vi": "Ba ví dụ ảnh, bảng tính Stage 2 và đồ thị đánh đổi ngưỡng.",
+    "en": "Three example images, a Stage-2 calculation table and the threshold trade-off chart."
+   },
+   "html_source": {
+    "vi": "src_html/F14_confidence_gate_walkthrough.vi.html",
+    "en": "src_html/F14_confidence_gate_walkthrough.en.html"
+   },
+   "target_chapter_files": {
+    "vi": "docs/learning-guide/vi/05_GIAM_CHIEU_VA_PHAN_LOAI.md",
+    "en": "docs/learning-guide/en/05_DIMENSION_REDUCTION_AND_CLASSIFICATION.md"
+   },
+   "extra_placement": "Root README (Pillar IV)",
+   "md5": {
+    "vi": "3497399743f9d3e3e0b6ef0635c1edf8",
+    "en": "415be5173eea59ed2bfbfcdca6d09b15"
+   }
+  },
+  {
+   "id": "F15",
+   "file": "F15_metrics_and_tests_primer.png",
+   "chapter": "06",
+   "replaces_learning_guide_svg": null,
+   "numbers_depend_on_snapshot": false,
+   "alt_snapshot_file": null,
+   "source_data": "evaluation.bootstrap_macro_f1_ci, mcnemar_exact_pvalue; models.compute_ece_and_aurc (toy numbers)",
+   "title": {
+    "vi": "Các chỉ số và kiểm định",
+    "en": "Metrics and tests"
+   },
+   "caption": {
+    "vi": "Hình 15. Accuracy/Precision/Recall/Macro-F1, bootstrap CI, McNemar và AURC — mỗi thứ một ví dụ nhỏ (số giả lập).",
+    "en": "Figure 15. Accuracy/Precision/Recall/Macro-F1, bootstrap CI, McNemar and AURC — one toy example each (teaching numbers)."
+   },
+   "alt": {
+    "vi": "Bốn ví dụ giả lập về chỉ số và kiểm định thống kê.",
+    "en": "Four toy examples of metrics and statistical tests."
+   },
+   "html_source": {
+    "vi": "src_html/F15_metrics_and_tests_primer.vi.html",
+    "en": "src_html/F15_metrics_and_tests_primer.en.html"
+   },
+   "target_chapter_files": {
+    "vi": "docs/learning-guide/vi/06_THUC_NGHIEM_METRICS_VA_DOMAIN_SHIFT.md",
+    "en": "docs/learning-guide/en/06_EXPERIMENTS_METRICS_AND_DOMAIN_SHIFT.md"
+   },
+   "extra_placement": null,
+   "md5": {
+    "vi": "8decb19ff4ba72e5d80b07346121a257",
+    "en": "137fd5b4ec068c8875fdc6153bc3c5fe"
+   }
+  },
+  {
+   "id": "F16",
+   "file": "F16_canonical_pose_pca.png",
+   "chapter": "06",
+   "replaces_learning_guide_svg": null,
+   "numbers_depend_on_snapshot": false,
+   "alt_snapshot_file": null,
+   "source_data": "Real repo code on synthetic leaves (preprocessing.canonicalize_leaf_organ_image)",
+   "title": {
+    "vi": "Canonical Leaf Pose",
+    "en": "Canonical Leaf Pose"
+   },
+   "caption": {
+    "vi": "Hình 16. PCA trên toạ độ pixel của lá → xoay trục dài về nằm ngang; lưu ý trục PCA không có chiều nên đầu nhọn có thể ở trái hoặc phải.",
+    "en": "Figure 16. PCA on the leaf’s pixel coordinates → rotate the long axis to horizontal; note a PCA axis has no direction, so the tip can end up left or right."
+   },
+   "alt": {
+    "vi": "Lá ở ba góc, trục chính, kết quả chuẩn hóa và 7 bước thuật toán.",
+    "en": "Leaf at three angles, principal axis, normalised result and the 7 algorithm steps."
+   },
+   "html_source": {
+    "vi": "src_html/F16_canonical_pose_pca.vi.html",
+    "en": "src_html/F16_canonical_pose_pca.en.html"
+   },
+   "target_chapter_files": {
+    "vi": "docs/learning-guide/vi/06_THUC_NGHIEM_METRICS_VA_DOMAIN_SHIFT.md",
+    "en": "docs/learning-guide/en/06_EXPERIMENTS_METRICS_AND_DOMAIN_SHIFT.md"
+   },
+   "extra_placement": null,
+   "md5": {
+    "vi": "4309799fe27747adcbc60fe7e908a083",
+    "en": "a1feab2c33b5765a54c64d9c5e6f656c"
+   }
+  },
+  {
+   "id": "F17",
+   "file": "F17_domain_shift_coral.png",
+   "chapter": "06",
+   "replaces_learning_guide_svg": "06_domain_shift.svg",
+   "numbers_depend_on_snapshot": true,
+   "alt_snapshot_file": "figures_alt_v8_rerun/<lang>/F17_domain_shift_coral.png",
+   "source_data": "Table 7",
+   "title": {
+    "vi": "Từ studio đến ngoài vườn",
+    "en": "From studio to field"
+   },
+   "caption": {
+    "vi": "Hình 17. Nội miền ≈ 99% nhưng MLDID chỉ ≈ 31–43% (ngẫu nhiên = 20%); CORAL là thích nghi không giám sát transductive, không phải zero-shot.",
+    "en": "Figure 17. In-domain ≈ 99% but MLDID only ≈ 31–43% (chance = 20%); CORAL is unsupervised transductive adaptation, not zero-shot."
+   },
+   "alt": {
+    "vi": "Biểu đồ Table 7 có mức ngẫu nhiên, bảng gọi tên giao thức và trực giác CORAL.",
+    "en": "Table 7 chart with the chance level, a protocol-naming table and CORAL intuition."
+   },
+   "html_source": {
+    "vi": "src_html/F17_domain_shift_coral.vi.html",
+    "en": "src_html/F17_domain_shift_coral.en.html"
+   },
+   "target_chapter_files": {
+    "vi": "docs/learning-guide/vi/06_THUC_NGHIEM_METRICS_VA_DOMAIN_SHIFT.md",
+    "en": "docs/learning-guide/en/06_EXPERIMENTS_METRICS_AND_DOMAIN_SHIFT.md"
+   },
+   "extra_placement": "Root README (external generalisation)",
+   "md5": {
+    "vi": "e00fb7b5c33170c021da95ea464b44df",
+    "en": "adc779b882865f98765b8ae924ce33e7"
+   }
+  },
+  {
+   "id": "F18",
+   "file": "F18_edge_tradeoff_table.png",
+   "chapter": "06",
+   "replaces_learning_guide_svg": null,
+   "numbers_depend_on_snapshot": true,
+   "alt_snapshot_file": "figures_alt_v8_rerun/<lang>/F18_edge_tradeoff_table.png",
+   "source_data": "Table 6, Table 7",
+   "title": {
+    "vi": "Đánh đổi Edge AI",
+    "en": "Edge-AI trade-offs"
+   },
+   "caption": {
+    "vi": "Hình 18. Độ trễ, dung lượng file, accuracy nội miền và MLDID của pipeline đề xuất so với ba CNN; tách rõ 'file model' và 'RAM tiến trình'.",
+    "en": "Figure 18. Latency, file size, in-domain and MLDID accuracy of the proposed pipeline versus three CNNs; 'model file' kept distinct from 'process RAM'."
+   },
+   "alt": {
+    "vi": "Bảng so sánh có thanh trực quan và ghi chú về dung lượng so với RAM.",
+    "en": "Comparison table with inline bars and a note on file size versus RAM."
+   },
+   "html_source": {
+    "vi": "src_html/F18_edge_tradeoff_table.vi.html",
+    "en": "src_html/F18_edge_tradeoff_table.en.html"
+   },
+   "target_chapter_files": {
+    "vi": "docs/learning-guide/vi/06_THUC_NGHIEM_METRICS_VA_DOMAIN_SHIFT.md",
+    "en": "docs/learning-guide/en/06_EXPERIMENTS_METRICS_AND_DOMAIN_SHIFT.md"
+   },
+   "extra_placement": null,
+   "md5": {
+    "vi": "4220f1dcca03cae0eae3bc06012e6071",
+    "en": "20dc2394a4ee70ee1990985ea7184186"
+   }
+  },
+  {
+   "id": "F19",
+   "file": "F19_evidence_map_tables.png",
+   "chapter": "06",
+   "replaces_learning_guide_svg": null,
+   "numbers_depend_on_snapshot": true,
+   "alt_snapshot_file": "figures_alt_v8_rerun/<lang>/F19_evidence_map_tables.png",
+   "source_data": "Tables 1–7",
+   "title": {
+    "vi": "Bản đồ bằng chứng",
+    "en": "Evidence map"
+   },
+   "caption": {
+    "vi": "Hình 19. Mỗi bảng kết quả chứng minh điều gì và không chứng minh điều gì (cột cuối cần tác giả xác nhận).",
+    "en": "Figure 19. What each results table supports and what it does not show (last column needs author confirmation)."
+   },
+   "alt": {
+    "vi": "Bảng bảy hàng nối câu hỏi, kết quả chính, điều được hỗ trợ và giới hạn.",
+    "en": "Seven-row table linking question, key result, what it supports and its limit."
+   },
+   "html_source": {
+    "vi": "src_html/F19_evidence_map_tables.vi.html",
+    "en": "src_html/F19_evidence_map_tables.en.html"
+   },
+   "target_chapter_files": {
+    "vi": "docs/learning-guide/vi/06_THUC_NGHIEM_METRICS_VA_DOMAIN_SHIFT.md",
+    "en": "docs/learning-guide/en/06_EXPERIMENTS_METRICS_AND_DOMAIN_SHIFT.md"
+   },
+   "extra_placement": null,
+   "md5": {
+    "vi": "9d0ec409055bbebdc677dbcfae6f786b",
+    "en": "716be2093edbd3a2b9e3f68f8f85c421"
+   }
+  },
+  {
+   "id": "F20",
+   "file": "F20_code_map_modules.png",
+   "chapter": "07",
+   "replaces_learning_guide_svg": null,
+   "numbers_depend_on_snapshot": false,
+   "alt_snapshot_file": null,
+   "source_data": "notebooks/README.md mapping; function names in src/mango_edge_cv",
+   "title": {
+    "vi": "Bản đồ mã nguồn",
+    "en": "Code map"
+   },
+   "caption": {
+    "vi": "Hình 20. Module → hàm → mục notebook v5 → hình/bảng, kèm bảng câu hỏi vấn đáp → file.",
+    "en": "Figure 20. Module → function → notebook v5 section → figure/table, plus a defense question → file lookup."
+   },
+   "alt": {
+    "vi": "Bảng module, luồng dữ liệu và bảng tra câu hỏi vấn đáp.",
+    "en": "Module table, data flow and a defense question lookup."
+   },
+   "html_source": {
+    "vi": "src_html/F20_code_map_modules.vi.html",
+    "en": "src_html/F20_code_map_modules.en.html"
+   },
+   "target_chapter_files": {
+    "vi": "docs/learning-guide/vi/07_BAN_DO_CODE_CAU_HOI_VA_GIOI_HAN.md",
+    "en": "docs/learning-guide/en/07_CODE_MAP_FAQ_AND_LIMITATIONS.md"
+   },
+   "extra_placement": "Root README (repository structure)",
+   "md5": {
+    "vi": "fb34f5c0aea240f013921c89024f9696",
+    "en": "55307cc8e56750cdf72c2c85ed017f45"
+   }
+  }
+ ]
+}
