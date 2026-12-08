@@ -2,9 +2,9 @@
 
 ## 1. What Problem Does This System Solve?
 
-This project addresses **mango leaf disease image classification** under constrained single-core edge CPU resources. Given one leaf photograph (8 classes in `MangoLeafBD` or 5 shared classes for external cross-dataset evaluation on `MLDID`), the pipeline outputs a predicted disease label and calibrated class probabilities.
+In this project, I tackle **mango leaf disease image classification** under constrained single-core edge CPU resources. Given one leaf photograph (8 classes in `MangoLeafBD` or 5 shared classes for external cross-dataset evaluation on `MLDID`), the pipeline outputs a predicted disease label and calibrated class probabilities.
 
-The research addresses four core engineering and scientific questions:
+My design addresses four core engineering and scientific questions:
 
 1. **Dataset trustworthiness:** Do rotated, zoomed, or burst photographs of the same physical leaf leak across train and test splits? Do studio paper backgrounds create non-biological shortcuts?
 2. **Optical robustness at the edge:** How can sensor noise, flash glare, or dark shadows be repaired without degrading clean images?
@@ -13,7 +13,7 @@ The research addresses four core engineering and scientific questions:
 
 ## 2. How One Image Flows Through the Pipeline
 
-During inference, an RGB leaf image passes through five main stages:
+During inference, an RGB leaf image passes through five main stages that I structured as follows:
 
 1. **Standardization:** Center-crop (`r = 0.88`) and resize to `256×256×3`.
 2. **Leaf ROI + 3 quality gates:** Compute a binary foreground mask via a heuristic HSV + CIE-LAB salience rule, then conditionally evaluate three restoration gates (MAD sensor noise, specular glare, foreground `L*` contrast).
@@ -32,7 +32,7 @@ During inference, an RGB leaf image passes through five main stages:
 
 ## 3. What This Project Is — and Is Not
 
-Precise terminology is essential during evaluation and defense:
+To keep the technical scope crystal clear, I adhere to the following boundaries:
 
 - It is **image classification** — **not** object detection or lesion localization.
 - Leaf isolation is **heuristic foreground segmentation** — **not** a trained segmentation neural network such as U-Net.
@@ -44,5 +44,5 @@ Precise terminology is essential during evaluation and defense:
 <!-- BEGIN illustration F02 -->
 ![Two-column table contrasting what the project is and is not.](../assets/en/F02_scope_is_and_is_not.png)
 
-*Figure 2. Seven 'is / is not' statement pairs for precise wording during the defense.*
+*Figure 2. Seven 'is / is not' statement pairs for precise wording when describing the project.*
 <!-- END illustration F02 -->

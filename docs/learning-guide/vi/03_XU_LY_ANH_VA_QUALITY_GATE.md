@@ -2,12 +2,12 @@
 
 ## 1. Chuẩn hóa đầu vào và tách vùng lá bằng thuật toán heuristic
 
-Trước khi đo chất lượng hay trích xuất đặc trưng, ảnh RGB được cắt trung tâm (`r = 0.88`) và đưa về kích thước `256×256` (`read_and_standardize_rgb` trong [`preprocessing.py`](../../../src/mango_edge_cv/preprocessing.py)).
+Trước khi đo chất lượng hay trích xuất đặc trưng, mỗi ảnh RGB được em cắt trung tâm (`r = 0.88`) và đưa về kích thước `256×256` (`read_and_standardize_rgb` trong [`preprocessing.py`](../../../src/mango_edge_cv/preprocessing.py)).
 
 Hàm `segment_plant_organ_roi` tách lá khỏi nền bằng **luật heuristic theo màu sắc và hình thái học** (không phải mạng neural phân đoạn):
 
 1. Tính độ nổi bật sắc độ CIE-LAB `C* = sqrt((a* − 128)² + (b* − 128)²)`.
-2. Tính bản đồ điểm nổi bật lai `S_roi = clip(0.60·S + 1.25·C*, 0, 255)`: cách kết hợp này giữ được cả mô xanh (độ bão hòa `S` cao) lẫn vết bệnh hoại tử nâu/vàng (`C*` cao).
+2. Tính bản đồ điểm nổi bật lai `S_roi = clip(0.60·S + 1.25·C*, 0, 255)`: cách kết hợp này giúp em giữ được cả mô xanh (độ bão hòa `S` cao) lẫn vết bệnh hoại tử nâu/vàng (`C*` cao).
 3. Áp dụng ngưỡng Otsu tự động trên `S_roi`, sau đó xóa nền studio (`(V > 230 & S < 28)` hoặc `V < 15`) và lề biên `3%`.
 4. Lọc hình thái học với nhân elip `7×7`: đóng (`closing`, 2 vòng) để lấp lỗ hổng trên lá, rồi mở (`opening`, 1 vòng) để bỏ nhiễu rời.
 5. Chọn thành phần liên thông 8 hướng lớn nhất nếu diện tích nằm trong `[4%, 92%]` khung ảnh (nếu không thỏa, dùng elip dự phòng ở giữa ảnh).
@@ -20,7 +20,7 @@ Hàm `segment_plant_organ_roi` tách lá khỏi nền bằng **luật heuristic 
 
 ## 2. Ba cổng chất lượng có điều kiện (`apply_adaptive_quality_preprocessing`)
 
-Áp dụng tăng tương phản hoặc làm trơn vô điều kiện lên mọi ảnh sẽ làm mờ gân lá sạch và khuếch đại nhiễu cảm biến (trên `Table 5`, CLAHE vô điều kiện ở mức nhiễu `σ = 10` tụt Macro-F1 xuống `0.4207`, thấp hơn cả ảnh thô `0.5114`). Vì vậy, hệ thống chỉ đo và sửa lỗi **bên trong vùng mặt nạ lá** qua ba cổng tuần tự:
+Áp dụng tăng tương phản hoặc làm trơn vô điều kiện lên mọi ảnh sẽ làm mờ gân lá sạch và khuếch đại nhiễu cảm biến (trên `Table 5`, CLAHE vô điều kiện ở mức nhiễu `σ = 10` tụt Macro-F1 xuống `0.4207`, thấp hơn cả ảnh thô `0.5114`). Vì vậy, em thiết kế cơ chế chỉ đo và sửa lỗi **bên trong vùng mặt nạ lá** qua ba cổng tuần tự:
 
 1. **Cổng 1 — Ước lượng nhiễu bằng MAD (Donoho–Johnstone):**
    - Lấy phần dư tần số cao `R = I_gray − MedianBlur_3×3(I_gray)` bên trong tiền cảnh, rồi tính `σ̂_MAD = median(|R − median(R)|) / 0.6745`.
@@ -34,7 +34,7 @@ Hàm `segment_plant_organ_roi` tách lá khỏi nền bằng **luật heuristic 
 3. **Cổng 3 — Cân bằng tương phản kênh `L*` trên tiền cảnh:**
    - Trên các pixel lá không bị lóa, nếu độ lệch chuẩn `std(L*) < 38.0` hoặc khoảng phân vị `P95 − P5 < 132.0`, hệ thống kéo giãn tuyến tính `[P2, P98] → [12, 242]` và chạy CLAHE nhẹ (`clipLimit = 1.55`, lưới `8×8`) chỉ cho vùng lá.
 
-Theo `Table 5`, quy trình có cổng chất lượng đạt `0.8647` Macro-F1 ở `σ = 10` (`+0.3533` so với ảnh thô `0.5114`) và `0.8012` ở điều kiện thiếu sáng `-40%`.
+Theo `Table 5`, quy trình có cổng chất lượng của em đạt `0.8647` Macro-F1 ở `σ = 10` (`+0.3533` so với ảnh thô `0.5114`) và `0.8012` ở điều kiện thiếu sáng `-40%`.
 
 <!-- BEGIN illustration F07 -->
 ![Ba cổng chất lượng với ví dụ số, kết quả thật của code và biểu đồ Table 5.](../assets/vi/F07_quality_gates_three.png)

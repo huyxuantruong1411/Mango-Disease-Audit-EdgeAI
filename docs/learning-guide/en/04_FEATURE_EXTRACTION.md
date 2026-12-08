@@ -2,7 +2,7 @@
 
 ## 1. Overview of the Shared-Sobel Seven-Branch Engine
 
-After preprocessing, the `256×256` frame is downsampled to a unified `128×128` grid in `extract_fast_all_branches` ([`features.py`](../../../src/mango_edge_cv/features.py)). Rather than recomputing derivatives multiple times, a **single `3×3` Sobel pass** produces `G_x`, `G_y`, gradient magnitude `M`, and orientation `Θ`, which are shared across gradient-dependent branches.
+After preprocessing, the `256×256` frame is downsampled to a unified `128×128` grid in `extract_fast_all_branches` ([`features.py`](../../../src/mango_edge_cv/features.py)). Rather than recomputing derivatives multiple times, I run a **single `3×3` Sobel pass** to produce `G_x`, `G_y`, gradient magnitude `M`, and orientation `Θ`, which are shared across gradient-dependent branches.
 
 The raw vector has `2,003` dimensions split into two distinct blocks:
 - **Color–texture–quality block (`239` D):** HSV (`52`) + CIE-LAB (`57`) + LBP (`28`) + 5-Patch (`45`) + quality vector `q` (`7`) + MGCT (`50`).
@@ -19,7 +19,7 @@ The raw vector has `2,003` dimensions split into two distinct blocks:
 
 Local Binary Patterns (LBP) capture surface roughness, fungal specks, or powdery coatings by comparing each center pixel against its 8 neighbors to form an 8-bit code (`0..255`).
 
-To keep dimensionality compact and rotation-invariant, `features.py` uses a precomputed 256-entry lookup table (`_LBP_RIU2_LUT`) mapping rotation-invariant uniform patterns (`riu2`, at most 2 bit transitions) into bins `0..8` and all non-uniform codes into bin `9` (`10` bins total). Evaluated at radii `R = 1` (`10` D) and `R = 2` (`10` D), plus `8` local sub-patch entropy values, yields `10 + 10 + 8 = 28` dimensions.
+To keep dimensionality compact and rotation-invariant, I use a precomputed 256-entry lookup table (`_LBP_RIU2_LUT`) in `features.py` mapping rotation-invariant uniform patterns (`riu2`, at most 2 bit transitions) into bins `0..8` and all non-uniform codes into bin `9` (`10` bins total). Evaluated at radii `R = 1` (`10` D) and `R = 2` (`10` D), plus `8` local sub-patch entropy values, this yields `10 + 10 + 8 = 28` dimensions.
 
 <!-- BEGIN illustration F09 -->
 ![LBP worked example on a 3×3 patch, a real LBP map and the 28-dimension composition.](../assets/en/F09_lbp_texture_walkthrough.png)
@@ -29,7 +29,7 @@ To keep dimensionality compact and rotation-invariant, `features.py` uses a prec
 
 ## 3. Branch 4 — Shared-Sobel HOG (`1,764` D): Describing Edge Directions
 
-In `compute_hog_128` ([`features.py`](../../../src/mango_edge_cv/features.py)), using the shared Sobel magnitude and orientation maps on the `128×128` grid:
+In `compute_hog_128` ([`features.py`](../../../src/mango_edge_cv/features.py)), using the shared Sobel magnitude and orientation maps on the `128×128` grid, I compute:
 
 1. Partition the image into an `8×8` grid of `16×16`-pixel cells.
 2. Within each cell, each pixel votes its gradient magnitude via bilinear interpolation into `9` orientation bins over `[0°, 180°)`.

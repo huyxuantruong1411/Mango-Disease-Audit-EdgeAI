@@ -1,5 +1,7 @@
 # 08. Glossary and Compact Formulas
 
+Below I summarize the key terms, symbols, and core equations for quick lookup while reading the codebase or earlier chapters.
+
 ## 1. Quick Glossary
 
 | Term | Concise Definition in This Repository |

@@ -1,5 +1,7 @@
 # 08. Thuật ngữ và Công thức Rút gọn
 
+Dưới đây em tổng hợp ngắn gọn các thuật ngữ, ký hiệu và công thức cốt lõi để người đọc tra cứu nhanh khi đọc mã nguồn hoặc xem các chương trước.
+
 ## 1. Bảng thuật ngữ nhanh
 
 | Thuật ngữ | Giải thích ngắn gọn trong ngữ cảnh dự án |
