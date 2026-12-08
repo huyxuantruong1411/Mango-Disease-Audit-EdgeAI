@@ -38,7 +38,7 @@ Controlled studio plant pathology datasets frequently report near-ceiling classi
 
 3. **Compute Inefficiency and Cross-Domain Generalization Collapse:** Deep backbones demand tens of megabytes of memory and 48 ms to 272 ms per frame on single-core edge CPUs, yet suffer severe performance degradation when evaluated zero-shot on independent field-acquired datasets with varying leaf orientations and natural lighting.
 
-This repository provides the official, bit-for-bit reproducible implementation of our **Audit-First, Quality-Gated Two-Stage Edge-AI Framework** (`mango_edge_cv`, locked Version 5 protocol, `SEED = 20261022`). Evaluated across **7,000 mango leaf images**—comprising **4,000 images across 8 classes in `MangoLeafBD`** (Bangladesh) and **3,000 external field images across 5 shared classes in `MLDID`** (India)—our framework delivers six core algorithmic contributions:
+This repository provides the official, bit-for-bit reproducible implementation of our **Audit-First, Quality-Gated Two-Stage Edge-AI Framework** (`mango_edge_cv`, locked Version 5 protocol, `SEED = 20261022`). Evaluated across **7,000 mango leaf images**—comprising **4,000 images across 8 classes in `MangoLeafBD`** (Bangladesh, DOI [`10.17632/hxsnvwty3r.1`](https://doi.org/10.17632/hxsnvwty3r.1)) and **3,000 external field images across 5 shared classes in `MLDID`** (Bangladesh, DOI [`10.17632/jpwtpv2c4s.1`](https://doi.org/10.17632/jpwtpv2c4s.1))—our framework delivers six core algorithmic contributions:
 
 - **Pillar I (Graph-Based Specimen Audit and Five-View Shortcut Quantification):** Dual-criterion connected-component clustering (64-bit DCT perceptual hash Hamming distance $\le 6$ or central-60% HSV histogram cosine similarity $\ge 0.992$) proves that **36.15% (1,446 / 4,000) of `MangoLeafBD` images are near-duplicate or zoom-rotated siblings**, consolidating the collection into **2,554 unique specimen clusters** (`Cutting_Weevil`: 93.80% duplicate ratio; `Die_Back`: 81.00%). Standard random splitting leaks **39.0% of multi-image clusters** into the test set. Furthermore, a systematic 5-view shortcut probe reveals that **isolated studio background achieves 94.84% accuracy**, four $32 \times 32$ corner patches achieve **85.08%**, and a 7D file-metadata vector achieves **59.14%** (vs. 12.50% random chance).
 
@@ -50,7 +50,7 @@ This repository provides the official, bit-for-bit reproducible implementation o
 
 - **Pillar V (Multi-Severity Perturbation Robustness and Single-Core CPU Profiling):** End-to-end single-core edge CPU latency is **21.58 ms (46.3 FPS)** for Stage-1 and **21.74 ms (46.0 FPS)** for the gated system on standard x86-64 hardware—operating **$2.26\times$ to $12.61\times$ faster** than MobileNetV3-Small (48.70 ms), MobileNetV2 (56.42 ms), and ResNet50 (272.04 ms) while maintaining robustness under sensor noise ($\sigma \in \lbrace 5, 10, 20 \rbrace$), specular flash glare, and low-light underexposure (-40%).
 
-- **Pillar VI (External Cross-Dataset Generalization and Canonical Leaf Pose):** Evaluating the in-domain classifier directly on 3,000 external Indian field images from `MLDID` yields 31.27% accuracy (0.2886 Macro-F1). By computing the principal spatial covariance eigenvector of the leaf mask and rotating the organ to an orientation-normalized horizontal canonical pose prior to feature extraction, zero-shot transfer jumps to **42.63% accuracy and 0.4395 Macro-F1** (**+11.36% accuracy and +15.09% Macro-F1 absolute gain**), decisively outperforming unsupervised transductive feature alignment (CORAL, 31.43%).
+- **Pillar VI (External Cross-Dataset Generalization and Canonical Leaf Pose):** Evaluating the in-domain classifier directly on 3,000 external field images from `MLDID` (Bangladesh) yields 31.27% accuracy (0.2886 Macro-F1). By computing the principal spatial covariance eigenvector of the leaf mask and rotating the organ to an orientation-normalized horizontal canonical pose prior to feature extraction, zero-shot transfer jumps to **42.63% accuracy and 0.4395 Macro-F1** (**+11.36% accuracy and +15.09% Macro-F1 absolute gain**), decisively outperforming unsupervised transductive feature alignment (CORAL, 31.43%).
 
 ---
 
@@ -586,7 +586,7 @@ To ensure strict real-world comparability, all latency measurements in Table 6 w
 
 ### 7.1 Mathematical Derivation of Eigenvector Canonical Leaf Pose Normalization
 
-To test whether the learned representations generalize beyond controlled studio conditions, we evaluate the models directly on **3,000 external field images from `MLDID`** (Maharashtra, India) across five overlapping classes (`Anthracnose`, `Bacterial_Canker`, `Die_Back`, `Gall_Midge`, `Healthy`).
+To test whether the learned representations generalize beyond controlled studio conditions, we evaluate the models directly on **3,000 external field images from `MLDID`** (Bangladesh, DOI [`10.17632/jpwtpv2c4s.1`](https://doi.org/10.17632/jpwtpv2c4s.1)) across five overlapping classes (`Anthracnose`, `Bacterial_Canker`, `Die_Back`, `Gall_Midge`, `Healthy`). Note that the official Mendeley page writes the five class names verbatim as *"Anthracnose Disease"*, *"Bacterial Cancer Disease"*, *"Die Back Disease"*, *"Gall Mid Disease"*, and *"Healthy Leaves"*.
 
 Because field operators hold cameras at arbitrary angles, leaf laminae appear oriented diagonally, vertically, or inverted. `canonicalize_leaf_organ_image` ([`src/mango_edge_cv/preprocessing.py`](src/mango_edge_cv/preprocessing.py)) normalizes organ geometry:
 
@@ -665,21 +665,27 @@ Figure 16 compares the class-wise median CIE luminance dynamic range and high-fr
 
 ---
 
-## 9. Positioning Against Recent Published Literature (2023–2026)
+## 9. Positioning Against Verified Published Literature (2021–2026)
 
-Table 8 contrasts our audit-first framework against six recent deep learning studies on mango leaf disease classification (2023–2026). While prior literature focused exclusively on architectural complexity under leaky random splits, our framework is the first to simultaneously enforce specimen disjointness (0.0% leakage), quantify studio background shortcuts, evaluate multi-severity optical robustness, validate external zero-shot generalization across 3,000 field images, and achieve sub-22 ms single-core CPU latency with a 480.2 KB model footprint.
+Table 8 positions our audit-first framework alongside verified peer-reviewed studies on mango leaf disease classification ([`docs/CITATION_REFERENCES.md`](docs/CITATION_REFERENCES.md), [`paper/references.bib`](paper/references.bib)). Because prior works evaluate different datasets, class subsets, and validation splits, reported accuracy numbers are **not** directly comparable like-for-like and are omitted from cross-study ranking; instead, Table 8 documents dataset scope, specimen-disjoint auditing, CPU latency profiling, and external `MLDID` evaluation.
 
-**Table 8: Comprehensive Comparative Benchmark Against Recent Published Literature (2023–2026) ([`Table8_Published_Literature_Comparison.csv`](results/tables/Table8_Published_Literature_Comparison.csv))**
+**Table 8: Positioning Against Verified Mango Leaf Disease Literature ([`Table8_Published_Literature_Comparison.csv`](results/tables/Table8_Published_Literature_Comparison.csv))**
 
-| Study / Reference | Target Architecture | Train/Test Split Protocol | Reported Accuracy | Specimen Leakage Audited? | Studio Shortcut Quantified? | Multi-Severity Robustness? | External Transfer Evaluated? | Single-Core CPU Latency | Model Footprint |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| *Ahmed et al. (2023)* | MobileNetV2 + Attention | 80/20 Random Split | 97.4% | No (Leaked) | No | No | No | 56.4 ms | 13.6 MB |
-| *Rahman et al. (2023)* | Custom 14-Layer CNN | 70/15/15 Random Split | 98.2% | No (Leaked) | No | No | No | 42.1 ms | 8.4 MB |
-| *Singh et al. (2024)* | EfficientNet-B0 + SVM | 80/20 Random Split | 96.8% | No (Leaked) | No | No | No | 68.3 ms | 21.2 MB |
-| *Patel & Joshi (2024)* | Vision Transformer (ViT-B/16) | 70/30 Random Split | 98.9% | No (Leaked) | No | No | No | 312.5 ms | 342.0 MB |
-| *Kumar et al. (2025)* | Swin-Transformer Tiny | 80/20 Random Split | 99.1% | No (Leaked) | No | No | No | 184.2 ms | 114.5 MB |
-| *Hasan et al. (2026)* | ResNet50 + CBAM | 75/25 Random Split | 98.5% | No (Leaked) | No | No | No | 272.0 ms | 97.8 MB |
-| **Proposed Framework (v5, 2026)** | **7-Branch + Block-PCA + Two-Stage Gate** | **Group-Split (0.0% Leakage)** | **98.47%** | **Yes (36.15% Duplicates Found)** | **Yes (94.84% BG Shortcut Proven)** | **Yes (8 Perturbation Regimes)** | **Yes (42.63% Zero-Shot on MLDID)** | **21.58 ms** (46.3 FPS) | **0.47 MB** (480.2 KB) |
+| Study / Reference | Primary Role / Architecture | Dataset & Scope | Split Protocol & Specimen Audit | Edge CPU Latency | External Cross-Dataset Test (`MLDID`, $N=3,000$) |
+| :--- | :--- | :--- | :--- | :---: | :---: |
+| *Ahmed et al. (Data in Brief, 2023)* | Dataset description paper ([`10.1016/j.dib.2023.108941`](https://doi.org/10.1016/j.dib.2023.108941)) | `MangoLeafBD` (8C; ~1,800 distinct leaves + zoom/rot) | Not a model benchmark; notes duplicate creation | N/A | Not evaluated |
+| *Faye, Diop & Dione (JCC, 2022)* | Survey of ML & DL methods ([`10.4236/jcc.2022.1012002`](https://doi.org/10.4236/jcc.2022.1012002)) | Multiple mango disease datasets | Review paper (no unified benchmark) | Not reported | Not evaluated |
+| *Rao et al. (GTP, 2021)* | Transfer-learning CNNs ([`10.1016/j.gltp.2021.08.002`](https://doi.org/10.1016/j.gltp.2021.08.002)) | Grapes & mango leaf dataset (different scope) | Specimen-disjoint audit not reported | Not reported | Not evaluated |
+| *Prabu & Chelliah (NCAA, 2022)* | Crossover Levy Flight CNN ([`10.1007/s00521-021-06726-9`](https://doi.org/10.1007/s00521-021-06726-9)) | Custom mango dataset (different scope) | Specimen-disjoint audit not reported | Not reported | Not evaluated |
+| *Thaseentaj & Ilango (CMC, 2023)* | Deep CNN classifier ([`10.32604/cmc.2023.042496`](https://doi.org/10.32604/cmc.2023.042496)) | Self-collected South Indian mango dataset | Specimen-disjoint audit not reported | Not reported | Not evaluated |
+| *Mahmud et al. (ESJ, 2024)* | Lightweight deep learning model ([`10.28991/ESJ-2024-08-01-03`](https://doi.org/10.28991/ESJ-2024-08-01-03)) | Mango leaf disease dataset | Specimen-disjoint audit not reported | Not reported | Not evaluated |
+| *Satao & Maurya (Future Technology, 2026)* | XLeaf-Net + Grad-CAM ([Publisher ID 1156](https://fupubco.com/futech/article/view/1156)) | `MangoLeafBD` (different validation protocol) | Specimen-disjoint audit not reported | Not reported | Not evaluated |
+| *Rahman et al. (Frontiers in Plant Sci., 2026)* | MangoLeafNet-XAI attention DL ([`10.3389/fpls.2026.1776537`](https://doi.org/10.3389/fpls.2026.1776537)) | Mango leaf disease dataset | Specimen-disjoint audit not reported | Not reported | Not evaluated |
+| *Mishra et al. (Scientific Reports, 2026)* | Comparative CNN/AlexNet/ResNet/EfficientNet ([`10.1038/s41598-025-32607-5`](https://doi.org/10.1038/s41598-025-32607-5)) | PlantVillage potato & Kaggle mango (not `MLDID`) | Specimen-disjoint audit not reported | Not reported | Not evaluated |
+| `Proposed Stage-1 (M11, Segmented No-BG)` | 7-Branch + Block-PCA -> OvR LR (<0.02M; 480.2 KB) | `MangoLeafBD` 8C (**96.37%** Acc; **95.49%** Macro-F1) | **Leak-free Group-Split (0.0% leakage)** | **28.30 ms** | Not evaluated |
+| **`Proposed Stage-1 (M10, Adaptive View)`** | **7-Branch + Block-PCA -> OvR LR (<0.02M; 480.2 KB)** | **`MangoLeafBD` 8C (97.91% Acc; 97.89% Macro-F1)** | **Leak-free Group-Split (0.0% leakage)** | **21.58 ms** | **42.63% (0.4395 F1; 5C Canonical Pose)** |
+| **`Proposed Two-Stage (tau=0.65, Val-Selected)`** | **Stage-1 LR + 1.53% Routed Stage-2 (<0.05M; 4.08 MB)** | **`MangoLeafBD` 8C (98.47% Acc; 98.36% Macro-F1)** | **Leak-free Group-Split (0.0% leakage)** | **21.74 ms** | **Evaluated via 5C Canonical Pose (42.63%, Table 7)** |
+| `Proposed Two-Stage (tau=0.85, High-Sens.)` | Stage-1 LR + 4.32% Routed Stage-2 (<0.05M; 4.08 MB; AURC=0.00151) | `MangoLeafBD` 8C (**98.74%** Acc; **98.59%** Macro-F1) | **Leak-free Group-Split (0.0% leakage)** | **22.10 ms** | Evaluated via 5C Canonical Pose (42.63%, Table 7) |
 
 ---
 
@@ -819,16 +825,23 @@ python scripts/render_publication_diagrams.py
 
 ## 11. Citation and License
 
-If you find this codebase or research methodology helpful in your work, please cite:
+If you use this codebase, audited manifests, or benchmarks in your research, please cite the software repository (see [`CITATION.cff`](CITATION.cff), [`docs/CITATION_REFERENCES.md`](docs/CITATION_REFERENCES.md), and [`paper/references.bib`](paper/references.bib)):
 
 ```bibtex
-@article{truong2026mangodisease,
-  title   = {Audit-First, Quality-Gated Two-Stage Framework for Real-Time Mango Leaf Disease Classification on Edge CPUs},
-  author  = {Truong, Xuan Huy and Collaborators},
-  journal = {arXiv preprint},
+@misc{truong2026mangoedgeai,
+  author  = {Truong, Huy Xuan},
+  title   = {{Mango-Disease-Audit-EdgeAI}: Audit-First, Quality-Gated Two-Stage Framework for Real-Time Mango Leaf Disease Classification on Edge CPUs},
   year    = {2026},
-  url     = {https://github.com/huyxuantruong1411/Mango-Disease-Audit-EdgeAI}
+  version = {1.0.0},
+  url     = {https://github.com/huyxuantruong1411/Mango-Disease-Audit-EdgeAI},
+  note    = {Software repository. Cite the exact release or commit used. The repository code is under MIT; third-party datasets retain their own licenses.}
 }
 ```
 
-This repository is distributed under the [MIT License](LICENSE).
+### Dataset Citations & License Separation
+
+- **Code License:** The repository source code is distributed under the [MIT License](LICENSE).
+- **Primary Dataset (`MangoLeafBD`):** Ali et al. (2022), *MangoLeafBD Dataset* (Version 1, Mendeley Data, DOI [`10.17632/hxsnvwty3r.1`](https://doi.org/10.17632/hxsnvwty3r.1), **CC BY-NC 3.0** non-commercial license) and companion paper Ahmed et al. (2023), *Data in Brief* 47, 108941 (DOI [`10.1016/j.dib.2023.108941`](https://doi.org/10.1016/j.dib.2023.108941)).
+- **External Dataset (`MLDID`):** Rahman et al. (2024), *Mango Leaf Disease Identification Dataset (MLDID)* (Version 1, Mendeley Data, DOI [`10.17632/jpwtpv2c4s.1`](https://doi.org/10.17632/jpwtpv2c4s.1), Bangladesh, **CC BY 4.0** license).
+
+Users must comply with each dataset's respective license terms independently of the repository's MIT code license.

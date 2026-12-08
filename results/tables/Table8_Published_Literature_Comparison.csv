@@ -1,11 +1,14 @@
-Study / Model,Architecture & Complexity,Split Protocol & Leakage Audit,Params / Model Size,Test Acc (%),Macro-F1 (%),CPU Latency (ms/img),"External Test (MLDID, N=3,000)"
-"Ahmed et al. (Data in Brief, 2023)",Custom 7-Layer CNN,Random Split (Un-audited 39% leakage),Multi-million,95.50%,—,Not reported,Not evaluated
-"WO-RNN + ResNet-150 (PJOES, 2025)",ResNet-150 + Whale-Optimized RNN,Random Split 80:20 (Un-audited),>60M params,96.00%,93.00%,Heavy GPU/CPU,Not evaluated
-"Mehdi (MobileNetV2, 2025)",MobileNetV2 Transfer Learning,Random Split 80:20 (Un-audited),2.23M (8.8 MB),96.38%,—,Not reported,Not evaluated
-"Multi-Crop GAP-BN CNN (PMC12823699, 2025)",Deep CNN + GAP + BatchNorm,Random Split 80:20 (Un-audited),Multi-million,97.80%,97.60%,GPU-dependent,Not evaluated
-"XLeaf-Net (Future Technology, 2026)",Lightweight Custom CNN + Grad-CAM,Random Split 70:15:15 (Not specimen-independent),Compact CNN,—,—,Not profiled on CPU,Not evaluated
-"Proposed Stage-1 (M11, Segmented No-BG)",7-Branch + Block-PCA -> OvR LR,Leak-Free Group-Split + Background Removed,<0.02M (480.2 KB),96.37%,95.49%,28.30 ms,—
-"Proposed Stage-1 (M10, Adaptive View)",7-Branch + Block-PCA -> OvR LR,Leak-Free Group-Split (0% leakage),<0.02M (480.2 KB),97.91%,97.89%,21.58 ms,42.63% (0.4395 F1)
-"Proposed Two-Stage (tau=0.65, Val-Selected)",Stage-1 LR + 1.53% Routed Stage-2,Leak-Free Group-Split (0% leakage),<0.05M (4.0 MB),98.47%,98.36%,21.74 ms,99.34% (In-domain 5C)
-"Proposed Two-Stage (tau=0.85, High-Sens.)",Stage-1 LR + 4.32% Routed Stage-2,Leak-Free Group-Split (0% leakage),<0.05M (4.0 MB),98.74%,98.59%,22.10 ms,AURC = 0.00151
-Proposed Two-Stage (Random-Split Ref.),Stage-1 LR + 1.50% Routed Stage-2,Standard Random-Split (Direct Reference),<0.05M (4.0 MB),99.00%,99.00%,21.74 ms,ECE = 0.0106
+Study / Reference,Primary Role / Architecture,Dataset & Scope,Split Protocol & Specimen Audit,Edge CPU Latency,External Cross-Dataset Test (MLDID N=3000)
+"Ahmed et al. (Data in Brief, 2023)",Dataset description paper (DOI: 10.1016/j.dib.2023.108941),MangoLeafBD (8C; ~1800 distinct leaves + zoom/rot),Not a model benchmark; notes duplicate creation,Not applicable,Not evaluated
+"Faye, Diop & Dione (JCC, 2022)",Review / survey of ML and DL methods (DOI: 10.4236/jcc.2022.1012002),Multiple mango disease datasets,Review paper (no unified benchmark),Not reported,Not evaluated
+"Rao et al. (GTP, 2021)",Transfer-learning CNNs (DOI: 10.1016/j.gltp.2021.08.002),Grapes & mango leaf dataset (different scope),Specimen-disjoint audit not reported,Not reported,Not evaluated
+"Prabu & Chelliah (NCAA, 2022)",Crossover Levy Flight CNN (DOI: 10.1007/s00521-021-06726-9),Custom mango dataset (different scope),Specimen-disjoint audit not reported,Not reported,Not evaluated
+"Thaseentaj & Ilango (CMC, 2023)",Deep CNN classifier (DOI: 10.32604/cmc.2023.042496),Self-collected South Indian mango dataset,Specimen-disjoint audit not reported,Not reported,Not evaluated
+"Mahmud et al. (ESJ, 2024)",Lightweight deep learning model (DOI: 10.28991/ESJ-2024-08-01-03),Mango leaf disease dataset,Specimen-disjoint audit not reported,Not reported,Not evaluated
+"Satao & Maurya (Future Technology, 2026)",XLeaf-Net + Grad-CAM (Publisher ID: 1156),MangoLeafBD (different validation protocol),Specimen-disjoint audit not reported,Not reported,Not evaluated
+"Rahman et al. (Frontiers in Plant Sci., 2026)",MangoLeafNet-XAI attention DL (DOI: 10.3389/fpls.2026.1776537),Mango leaf disease dataset,Specimen-disjoint audit not reported,Not reported,Not evaluated
+"Mishra et al. (Scientific Reports, 2026)",Comparative CNN/AlexNet/ResNet/EfficientNet (DOI: 10.1038/s41598-025-32607-5),PlantVillage potato & Kaggle mango (not MLDID),Specimen-disjoint audit not reported,Not reported,Not evaluated
+"Proposed Stage-1 (M11, Segmented No-BG)",7-Branch + Block-PCA -> OvR LR (<0.02M; 480.2 KB),MangoLeafBD 8C (96.37% Acc; 95.49% Macro-F1),Leak-free Group-Split (0.0% leakage),28.30 ms,Not evaluated
+"Proposed Stage-1 (M10, Adaptive View)",7-Branch + Block-PCA -> OvR LR (<0.02M; 480.2 KB),MangoLeafBD 8C (97.91% Acc; 97.89% Macro-F1),Leak-free Group-Split (0.0% leakage),21.58 ms,42.63% (0.4395 F1; 5C Canonical Pose)
+"Proposed Two-Stage (tau=0.65, Val-Selected)",Stage-1 LR + 1.53% Routed Stage-2 (<0.05M; 4.08 MB),MangoLeafBD 8C (98.47% Acc; 98.36% Macro-F1),Leak-free Group-Split (0.0% leakage),21.74 ms,"Evaluated via 5C Canonical Pose (42.63%, Table 7)"
+"Proposed Two-Stage (tau=0.85, High-Sens.)",Stage-1 LR + 4.32% Routed Stage-2 (<0.05M; 4.08 MB; AURC=0.00151),MangoLeafBD 8C (98.74% Acc; 98.59% Macro-F1),Leak-free Group-Split (0.0% leakage),22.10 ms,"Evaluated via 5C Canonical Pose (42.63%, Table 7)"

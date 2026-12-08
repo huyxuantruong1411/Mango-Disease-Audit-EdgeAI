@@ -1,12 +1,13 @@
 # Dataset Preparation, Geometry Confounding, and Specimen Audit Guide
 
-This document details the acquisition, directory layout, physical geometry characteristics, and specimen-cluster auditing procedure for the two mango foliar pathology benchmarks evaluated in this study: **`MangoLeafBD`** ($N = 4,000$, Bangladesh) and **`MLDID`** ($N = 3,000$, India).
+This document details the acquisition, directory layout, physical geometry characteristics, and specimen-cluster auditing procedure for the two mango foliar pathology benchmarks evaluated in this study: **`MangoLeafBD`** ($N = 4,000$, Bangladesh) and **`MLDID`** ($N = 3,000$, Bangladesh).
 
 ---
 
 ## 1. Primary Benchmark: `MangoLeafBD` ($N = 4,000$, 8 Classes)
 
-- **Source Citation:** Ali et al. (2022), *"MangoLeafBD: A comprehensive image dataset to classify diseased and healthy mango leaves"*, Mendeley Data / *Data in Brief*.
+- **Dataset Record:** Ali et al. (2022), *MangoLeafBD Dataset* (Version 1, published 30 August 2022), Mendeley Data, DOI [`10.17632/hxsnvwty3r.1`](https://doi.org/10.17632/hxsnvwty3r.1), **CC BY-NC 3.0** (around 1,800 distinct leaves across four mango orchards in Bangladesh, with remaining images produced via zoom and rotation).
+- **Companion Dataset Paper:** Ahmed et al. (2023), *"MangoLeafBD: A comprehensive image dataset to classify diseased and healthy mango leaves"*, *Data in Brief*, Vol. 47, 108941, DOI [`10.1016/j.dib.2023.108941`](https://doi.org/10.1016/j.dib.2023.108941) ([Open full text — PMC9932726](https://pmc.ncbi.nlm.nih.gov/articles/PMC9932726/)).
 - **Class Balance:** Exactly $500$ JPEG images per class across $8$ categories ($4,000$ images total):
   1. `Anthracnose` ($500$ images $\to 352$ unique specimen clusters, $29.6\%$ near-duplicate ratio)
   2. `Bacterial_Canker` ($500$ images $\to 275$ unique specimen clusters, $45.0\%$ near-duplicate ratio)
@@ -44,7 +45,9 @@ A critical finding of our Exploratory Data Analysis (`src/mango_edge_cv/eda.py`)
 
 ## 2. External Cross-Dataset Benchmark: `MLDID` ($N = 3,000$, 5 Shared Classes)
 
-- **Dataset Overview:** Independent mango leaf disease collection captured in India (`Resize mango leaf disease`), comprising $3,000$ images ($600$ images per class) across the $5$ shared classes: `Anthracnose`, `Bacterial_Canker`, `Die_Back`, `Gall_Midge`, and `Healthy`.
+- **Dataset Record:** Rahman et al. (2024), *Mango Leaf Disease Identification Dataset (MLDID)* (Version 1, published 27 July 2024), Mendeley Data, DOI [`10.17632/jpwtpv2c4s.1`](https://doi.org/10.17632/jpwtpv2c4s.1), **CC BY 4.0** (no companion peer-reviewed dataset paper identified on the official record).
+- **Dataset Overview:** Independent field-acquired mango leaf disease collection collected across various regions of **Bangladesh** (`Resize mango leaf disease`), comprising $3,000$ images ($600$ images per class) across the $5$ shared classes.
+- **Original Dataset Labels vs. Code Mapping:** The official Mendeley page writes the five class descriptions verbatim as *"Healthy Leaves"*, *"Gall Mid Disease"*, *"Die Back Disease"*, *"Bacterial Cancer Disease"*, and *"Anthracnose Disease"* (local directory folders: `healthy`, `Gall_Mid`, `Die_Back`, `Bacterial_Canker`, `Anthracnose`), mapped by repository code into `Healthy`, `Gall_Midge`, `Die_Back`, `Bacterial_Canker`, and `Anthracnose`.
 - **Standardized Geometry ([`MLDID_ResolutionSummary.csv`](../results/eda/MLDID_ResolutionSummary.csv)):** All $3,000$ images are standardized to **$512\times512$ ($100.0\%$)** with arbitrary leaf orientations (vertical, diagonal, and horizontal poses) and distinct illumination/sharpness profiles compared to `MangoLeafBD`.
 
 ![Figure 16: Cross-Dataset Luminance Contrast and Optical Sharpness Shift (MangoLeafBD vs. MLDID)](../results/figures/Fig16_EDA_CrossDataset_Distribution_Shift_MangoLeafBD_vs_MLDID.png)
@@ -75,3 +78,11 @@ data/
     ├── Gall Midge/
     └── Healthy/
 ```
+
+---
+
+## 4. Dataset License Notice
+
+The repository's MIT License applies to the codebase only, not to third-party datasets:
+
+> Dataset rights remain with their respective providers/authors. `MangoLeafBD` is distributed under **CC BY-NC 3.0** (non-commercial; DOI [`10.17632/hxsnvwty3r.1`](https://doi.org/10.17632/hxsnvwty3r.1)). `MLDID` is distributed under **CC BY 4.0** (DOI [`10.17632/jpwtpv2c4s.1`](https://doi.org/10.17632/jpwtpv2c4s.1)). Users must review and comply with each dataset's license terms before downloading, redistributing, or using the images. See [`CITATION_REFERENCES.md`](CITATION_REFERENCES.md) and [`../paper/references.bib`](../paper/references.bib).

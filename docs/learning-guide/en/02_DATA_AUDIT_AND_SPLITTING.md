@@ -2,8 +2,8 @@
 
 ## 1. The Two Datasets
 
-- **MangoLeafBD (Bangladesh):** `4,000` images across `8` classes (`500` images/class): `Anthracnose`, `Bacterial_Canker`, `Cutting_Weevil`, `Die_Back`, `Gall_Midge`, `Healthy`, `Powdery_Mildew`, and `Sooty_Mold`. Used for training and in-domain evaluation.
-- **MLDID (India):** `3,000` field images standardized to `512×512` across the `5` overlapping classes (`Anthracnose`, `Bacterial_Canker`, `Die_Back`, `Gall_Midge`, `Healthy`), used exclusively for external cross-dataset testing.
+- **MangoLeafBD (Bangladesh — CC BY-NC 3.0):** `4,000` images across `8` classes (`500` images/class): `Anthracnose`, `Bacterial_Canker`, `Cutting_Weevil`, `Die_Back`, `Gall_Midge`, `Healthy`, `Powdery_Mildew`, and `Sooty_Mold` (dataset DOI [`10.17632/hxsnvwty3r.1`](https://doi.org/10.17632/hxsnvwty3r.1); companion paper Ahmed et al., 2023, DOI [`10.1016/j.dib.2023.108941`](https://doi.org/10.1016/j.dib.2023.108941)). The dataset record notes ~`1,800` distinct leaves with remaining frames generated via zoom and rotation. Used for training and in-domain evaluation.
+- **MLDID (Bangladesh — CC BY 4.0):** `3,000` field images standardized to `512×512` (DOI [`10.17632/jpwtpv2c4s.1`](https://doi.org/10.17632/jpwtpv2c4s.1), Rahman et al., 2024) across the `5` shared classes, used exclusively for external cross-dataset testing. Note that the official Mendeley page writes the class labels verbatim as *"Healthy Leaves"*, *"Gall Mid Disease"*, *"Die Back Disease"*, *"Bacterial Cancer Disease"*, and *"Anthracnose Disease"*, mapped in code to `Healthy`, `Gall_Midge`, `Die_Back`, `Bacterial_Canker`, and `Anthracnose`. *(The repository's MIT License covers code only; both datasets retain their own licenses.)*
 
 ## 2. Why Random Splitting Leaks Specimen Identity
 

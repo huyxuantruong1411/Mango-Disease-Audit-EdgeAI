@@ -69,13 +69,13 @@ TABLE_SPECS = [
     (
         "Table7_External_Dataset_Validation.csv",
         "table7_external_validation_mldid.tex",
-        "External cross-dataset generalization from MangoLeafBD (Bangladesh) to MLDID (India, $N=3,000$ across 5 shared classes) with Canonical Leaf Pose Normalization and Block-Shrinkage CORAL.",
+        "External cross-dataset generalization from MangoLeafBD (Bangladesh) to MLDID (Bangladesh, $N=3,000$ across 5 shared classes) with Canonical Leaf Pose Normalization and Block-Shrinkage CORAL.",
         "tab:external_mldid",
     ),
     (
         "Table8_Published_Literature_Comparison.csv",
         "table8_literature_comparison.tex",
-        "Comparison with recent mango leaf disease classification literature (2023--2026) across split audit rigor, parameter footprint, CPU latency, and external validation.",
+        "Positioning against verified mango leaf disease classification literature (2021--2026) across dataset scope, split-audit rigor, CPU profiling, and external validation.",
         "tab:literature_comparison",
     ),
 ]

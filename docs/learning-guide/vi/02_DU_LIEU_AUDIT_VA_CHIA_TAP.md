@@ -2,8 +2,8 @@
 
 ## 1. Hai bộ dữ liệu trong nghiên cứu
 
-- **MangoLeafBD (Bangladesh):** `4,000` ảnh thuộc `8` lớp (`500` ảnh/lớp): `Anthracnose`, `Bacterial_Canker`, `Cutting_Weevil`, `Die_Back`, `Gall_Midge`, `Healthy`, `Powdery_Mildew`, `Sooty_Mold`. Đây là tập dữ liệu chính để huấn luyện và đánh giá nội miền.
-- **MLDID (Ấn Độ):** `3,000` ảnh thực địa kích thước chuẩn `512×512` thuộc `5` lớp giao với `MangoLeafBD` (`Anthracnose`, `Bacterial_Canker`, `Die_Back`, `Gall_Midge`, `Healthy`), dùng để kiểm thử ngoài miền (cross-dataset).
+- **MangoLeafBD (Bangladesh — CC BY-NC 3.0):** `4,000` ảnh thuộc `8` lớp (`500` ảnh/lớp): `Anthracnose`, `Bacterial_Canker`, `Cutting_Weevil`, `Die_Back`, `Gall_Midge`, `Healthy`, `Powdery_Mildew`, `Sooty_Mold` (DOI dataset [`10.17632/hxsnvwty3r.1`](https://doi.org/10.17632/hxsnvwty3r.1); bài báo mô tả Ahmed et al., 2023, DOI [`10.1016/j.dib.2023.108941`](https://doi.org/10.1016/j.dib.2023.108941)). Tài liệu gốc mô tả khoảng `1,800` lá riêng biệt và các ảnh còn lại tạo bằng zoom/xoay. Đây là tập chính để huấn luyện và đánh giá nội miền.
+- **MLDID (Bangladesh — CC BY 4.0):** `3,000` ảnh thực địa kích thước chuẩn `512×512` (DOI [`10.17632/jpwtpv2c4s.1`](https://doi.org/10.17632/jpwtpv2c4s.1), Rahman et al., 2024) thuộc `5` lớp giao với `MangoLeafBD`, dùng để kiểm thử ngoài miền (cross-dataset). Lưu ý trên trang Mendeley gốc, các lớp được ghi nguyên văn là *"Healthy Leaves"*, *"Gall Mid Disease"*, *"Die Back Disease"*, *"Bacterial Cancer Disease"* và *"Anthracnose Disease"*, được code ánh xạ sang `Healthy`, `Gall_Midge`, `Die_Back`, `Bacterial_Canker`, `Anthracnose`. *(Giấy phép MIT của repo chỉ áp dụng cho mã nguồn; hai bộ ảnh giữ giấy phép riêng.)*
 
 ## 2. Vì sao chia ngẫu nhiên gây rò rỉ dữ liệu (Data Leakage)?
 

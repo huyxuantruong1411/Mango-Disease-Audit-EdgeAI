@@ -75,7 +75,7 @@ All experimental metrics in this repository are locked to **Version 5 (`v5`, `SE
 
 ## 5. External Cross-Dataset Generalization on `MLDID` ($N = 3,000$, Table 7)
 
-- Evaluating on 3,000 external images from India (`MLDID`, 5 shared classes), **Eigenvector Canonical Leaf Pose Normalization** improves zero-shot accuracy from **31.27% (0.2886 Macro-F1) to 42.63% (0.4395 Macro-F1)** (+11.36% accuracy and +15.09% Macro-F1 gain), while achieving **96.04%** canonical-pose and **99.34%** source-view in-domain 5-class accuracy on `MangoLeafBD` ($N=455$).
+- Evaluating on 3,000 external field images from Bangladesh (`MLDID`, DOI [`10.17632/jpwtpv2c4s.1`](https://doi.org/10.17632/jpwtpv2c4s.1), 5 shared classes), **Eigenvector Canonical Leaf Pose Normalization** improves zero-shot accuracy from **31.27% (0.2886 Macro-F1) to 42.63% (0.4395 Macro-F1)** (+11.36% accuracy and +15.09% Macro-F1 gain), while achieving **96.04%** canonical-pose and **99.34%** source-view in-domain 5-class accuracy on `MangoLeafBD` ($N=455$).
 
 <div align="center">
   <img src="../results/figures/Fig14_CrossDataset_Canonical_Pose_and_CORAL.png" width="94%" alt="Figure 14: Canonical Leaf Pose on External MLDID" />
