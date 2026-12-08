@@ -37,10 +37,10 @@ $$
 D(I_i) = \text{DCT}_{2\text{D}}(I_{32}) \in \mathbb{R}^{32\times32}
 $$
 
-We retain the top-left $8\times8$ low-frequency submatrix $D_{0:8,0:8}$ and compute the median of its 63 AC coefficients (excluding the DC term $D_{0,0}$):
+We retain the top-left $8\times8$ low-frequency submatrix $D_{0:8,0:8}$ and compute the median of its 49 inner low-frequency coefficients (`dct[1:, 1:]`, excluding row 0 and column 0):
 
 $$
-m_{\text{AC}}(I_i) = \text{median}_{(u, v) \neq (0, 0)} D_{u,v}(I_i), \quad (u, v) \in \lbrace 0, \dots, 7 \rbrace^2
+m_{\text{AC}}(I_i) = \text{median}_{(u, v) \in \lbrace 1, \dots, 7 \rbrace^2} D_{u,v}(I_i)
 $$
 
 Quantizing each coefficient against the median threshold yields a 64-bit binary descriptor $\mathbf{b}(I_i) \in \lbrace 0, 1 \rbrace^{64}$ with Hamming distance:
@@ -268,7 +268,7 @@ $$
 
 ## 4. Pillar IV: Temperature-Calibrated Two-Stage Confidence Gate (`src/mango_edge_cv/models.py`)
 
-Given $\mathbf{z} \in \mathbb{R}^{303}$, Stage 1 evaluates a multinomial L2-regularized Logistic Regression classifier ($C = 0.35$) whose logits $\mathbf{s}_1(\mathbf{z}) \in \mathbb{R}^8$ are calibrated via validation NLL minimization ($T^{\ast} = 0.758$):
+Given $\mathbf{z} \in \mathbb{R}^{303}$, Stage 1 evaluates a multinomial L2-regularized Logistic Regression classifier ($C$ tuned on the validation split) whose logits $\mathbf{s}_1(\mathbf{z}) \in \mathbb{R}^8$ are calibrated via validation NLL minimization ($T^{\ast} = 0.758$):
 
 $$
 P_1(y = c \mid \mathbf{z}) = \frac{\exp\big(s_{1,c}(\mathbf{z}) / T^{\ast}\big)}{\sum_{k=1}^{8} \exp\big(s_{1,k}(\mathbf{z}) / T^{\ast}\big)}

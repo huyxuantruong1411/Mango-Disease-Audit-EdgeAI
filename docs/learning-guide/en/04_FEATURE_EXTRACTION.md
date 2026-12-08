@@ -35,7 +35,7 @@ In `compute_hog_128` ([`features.py`](../../../src/mango_edge_cv/features.py)), 
 2. Within each cell, each pixel votes its gradient magnitude via bilinear interpolation into `9` orientation bins over `[0°, 180°)`.
 3. Group `2×2` cells into overlapping blocks (`7×7 = 49` blocks, `36` values per block).
 4. Apply L2-Hys normalization per block (L2 normalize, clip at `0.2`, and re-normalize) for illumination invariance.
-5. Flatten to `49 × 36 = 1,764` dimensions. *(Note: `README.md` §4.1 misprinted the cell/bin counts; `features.py` implements `8×8` cells of `16×16` px and `9` orientation bins.)*
+5. Flatten to `49 × 36 = 1,764` dimensions. *(Note: `features.py` implements `8×8` cells of `16×16` px and `9` orientation bins; `README.md` §4.1 has been aligned accordingly.)*
 
 <!-- BEGIN illustration F10 -->
 ![HOG steps with a 3×3 Sobel example, real orientation sticks per cell and an L2-Hys example.](../assets/en/F10_hog_edges_walkthrough.png)

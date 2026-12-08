@@ -1,53 +1,52 @@
 # Known Issues, Snapshot Provenance, and Discrepancy Log
 
-This document records result-snapshot decisions, prose/figure inconsistencies, flagged existing figures, and implementation behaviors observed while integrating the bilingual illustration pack ([`docs/learning-guide/`](learning-guide/README.md)). **No research numbers, source code (`src/`, `scripts/`), notebooks, or existing publication figures (`results/figures/Fig01…Fig16`, `Figure1…7`) were altered.**
+This document tracks the canonical snapshot choice, reconciled prose/figure discrepancies, and remaining implementation/script caveats alongside the bilingual illustration pack ([`docs/learning-guide/`](learning-guide/README.md)). **No research code in `src/`, canonical notebooks (`notebooks/`), unit tests (`tests/`), locked result tables (`results/tables/`), manifests (`results/manifests/`), models (`results/models/`), or paper artifacts (`paper/`) were modified.**
 
 ---
 
-## 1. Result Snapshot Decision Required (`v5_locked` vs. `v8_rerun`)
+## 1. Canonical Result Snapshot (`v5_locked`)
 
 Two table snapshots exist in [`learning-guide/illustration_sources/data/`](learning-guide/illustration_sources/data/):
 
-- **`v5_locked` (current default):** Byte-identical to [`results/tables/Table1..8.csv`](../results/tables/), matching [`README.md`](../README.md), [`docs/EXPERIMENTAL_RESULTS_V5.md`](EXPERIMENTAL_RESULTS_V5.md), [`scripts/verify_locked_results.py`](../scripts/verify_locked_results.py), and existing `Fig01–Fig16`.
-- **`v8_rerun`:** Supplied re-run CSVs (`Table1..7`) aligned with outputs in [`notebooks/Agri_EdgeAI_Mango_Research_fixed_v8_eda.ipynb`](../notebooks/Agri_EdgeAI_Mango_Research_fixed_v8_eda.ipynb). Tables 1, 2, and 5 are identical; Tables 3, 4, 6, and 7 differ in **92 cells** (full diff: [`SNAPSHOT_DIFF.csv`](learning-guide/illustration_sources/docs/SNAPSHOT_DIFF.csv)).
+- **`v5_locked` (Locked Canonical Default):** Byte-identical to [`results/tables/Table1..8.csv`](../results/tables/), matching the primary submission notebook [`notebooks/Agri_EdgeAI_Mango_Research_fixed_v5.ipynb`](../notebooks/Agri_EdgeAI_Mango_Research_fixed_v5.ipynb), [`scripts/verify_locked_results.py`](../scripts/verify_locked_results.py) (`57/57`), and existing `Fig01–Fig16`. **Selected as the official snapshot for this repository.**
+- **`v8_rerun` (Reference Archive Only):** Supplied re-run CSVs (`Table1..7`) aligned with outputs in [`notebooks/Agri_EdgeAI_Mango_Research_fixed_v8_eda.ipynb`](../notebooks/Agri_EdgeAI_Mango_Research_fixed_v8_eda.ipynb). Tables 1, 2, and 5 are identical; Tables 3, 4, 6, and 7 differ in **92 cells** (full diff: [`SNAPSHOT_DIFF.csv`](learning-guide/illustration_sources/docs/SNAPSHOT_DIFF.csv)), with alternative figure renders preserved in [`learning-guide/illustration_sources/figures_alt_v8_rerun/`](learning-guide/illustration_sources/figures_alt_v8_rerun/).
 
-The three most visible differences that affect paper/defense claims:
+Key differences between `v5_locked` (official) and `v8_rerun` (archived) for reader awareness:
 
-| Item | `v5_locked` (Default) | `v8_rerun` | Impact |
+| Item | `v5_locked` (Official) | `v8_rerun` (Archived) | Impact |
 |---|---|---|---|
-| **Table 6 — Latency ranking** (Proposed Stage-1 vs. MobileNetV3-Small) | **21.58 ms** vs. 48.70 ms | 27.66 ms vs. **16.69 ms** | "Proposed pipeline is faster than CNN baselines" holds in `v5_locked` but reverses in `v8_rerun`. |
-| **Table 7 — Canonical-pose accuracy** (in-domain / MLDID zero-shot) | 96.04% / **42.63%** | **97.36%** / 41.17% | Lower external zero-shot accuracy and higher in-domain canonical-pose accuracy in `v8_rerun`. |
+| **Table 6 — Latency ranking** (Proposed Stage-1 vs. MobileNetV3-Small) | **21.58 ms** vs. 48.70 ms | 27.66 ms vs. **16.69 ms** | "Proposed pipeline is faster than CNN baselines" holds in `v5_locked`, not in `v8_rerun`. |
+| **Table 7 — Canonical-pose accuracy** (in-domain / MLDID zero-shot) | 96.04% / **42.63%** | **97.36%** / 41.17% | Slightly higher in-domain canonical accuracy and lower external zero-shot accuracy in `v8_rerun`. |
 | **Table 6 — ResNet50 external MLDID zero-shot accuracy** | **63.97%** | 52.40% | Proposed rows' external columns in `Table 6` are filled in `v5_locked` and empty (`NaN`) in `v8_rerun`. |
 
-Alternative renders for all 10 snapshot-dependent figures (`F01`, `F02`, `F04`, `F07`, `F12`, `F13`, `F14`, `F17`, `F18`, `F19`) are stored in [`learning-guide/illustration_sources/figures_alt_v8_rerun/`](learning-guide/illustration_sources/figures_alt_v8_rerun/). Owner confirmation is required before switching the default snapshot.
+---
+
+## 2. Discrepancies Reconciled vs. Open Notes
+
+From [`PROVENANCE_AND_DISCREPANCIES.md`](learning-guide/illustration_sources/docs/PROVENANCE_AND_DISCREPANCIES.md) (§B) and repository verification:
+
+| ID | Issue | Resolution / Status on `docs/illustration-pack` |
+|---|---|---|
+| **B1** | **Split sizes mismatch.** `README.md` (`Table 1`), `EXPERIMENTAL_RESULTS_V5.md`, and `Table 6` prose previously stated `2,795 / 595 / 610` (`N = 610` test frames), whereas [`manifest_MANGO_audited.csv`](../results/manifests/manifest_MANGO_audited.csv) and `v5` notebook cell 42 use **Train_Orig 1,949 / Val_Orig 1,334 / Test_Orig 717** (`Measured samples: 717`). | **Resolved in prose.** Updated `README.md` (`Table 1` per-class & totals, §6.2 `N = 717`) and `docs/EXPERIMENTAL_RESULTS_V5.md` to match `manifest_MANGO_audited.csv` and `v5` notebook cell 42. |
+| **B2** | **`Fig02`, `README.md` §2.1, and `METHODOLOGY_AND_MATH.md` §1.1** stated pHash median was taken over "63 AC coefficients", whereas `audit.py` L36 and `v5` notebook cell 12 compute `np.median(dct_mat[1:, 1:])` over **49** inner coefficients. | **Resolved.** Updated `scripts/render_publication_diagrams.py`, regenerated `Fig02`, and aligned `README.md` §2.1 and `docs/METHODOLOGY_AND_MATH.md` §1.1. |
+| **B3** | **`Fig10`, `README.md` §5.1, and `METHODOLOGY_AND_MATH.md` §4** listed `LR C=0.35`, `SVM C=4.0`, `MLP α=1e-3`, `kNN k=11`, whereas `models.py` L160–210 and `v5` notebook cell 29 use validation-tuned `LR C`, `SVC(C=3.0, class_weight='balanced')`, `MLP(alpha=0.5)`, and `kNN(n_neighbors=7)`. | **Resolved.** Updated `scripts/render_publication_diagrams.py`, regenerated `Fig10`, and aligned `README.md` §5.1 and `docs/METHODOLOGY_AND_MATH.md` §4. |
+| **B4** | **`Fig10` title wording** used `"Selective Risk Guarantee"`, contradicting the terminology policy. | **Resolved.** Renamed to `"Selective-Risk Trade-off"` in `scripts/render_publication_diagrams.py` and regenerated `Fig10`. |
+| **B5** | **Macro-F1 transcription (`Fig08`, `Fig10`)** printed `0.9780` for `M10` (and `0.9718` for `M2` in `Fig08`) instead of `0.9789` (and `0.9739`) from `Table 3`/`Table 4`. | **Resolved.** Updated `scripts/render_publication_diagrams.py` and regenerated `Fig08` and `Fig10`. |
+| **B6** | **Legacy SVG domain-shift chart (`make_diagrams.py`)** omitted the `20%` chance baseline and 5-class `Table 7` context. | **Resolved (superseded).** Chapters embed PNG illustration `F17` instead of legacy SVGs (`make_diagrams.py` kept as legacy only). |
+| **B7** | **`Fig01` and `Fig13` values** (`21.58 ms`, `42.63%`, `v5` latency bars) match `v5_locked`. | **Confirmed aligned** with official `v5_locked` snapshot (§1). |
+| **B8** | **Model size vs. runtime RAM wording.** `480.2 KB` is the serialized Stage-1 `.joblib` file size, whereas benchmark process memory is `~1.86 GB` RSS (`Table 6`). | **Open writing guideline.** `F18` and `learning-guide` chapters explicitly separate model file size from process RSS; avoid phrasing like `"480 KB RAM"`. |
+| **B9** | **`README.md` §4.1 HOG geometry** misprinted `16×16` blocks / `8×8` cells / `8` bins (`14×14×9`), whereas `features.py` `compute_hog_128` uses `8×8` cells (`16×16` px), `9` orientation bins, and `49` `2×2`-cell blocks (`49×36 = 1,764` D). | **Resolved.** Updated `README.md` §4.1 to match `features.py`. |
+| **B10** | **Table 4 transcription typos (`README.md` §5.2, `EXPERIMENTAL_RESULTS_V5.md` §3)** slightly differed from `Table4_Confidence_Gated_and_Calibration.csv` at `tau >= 0.75` and `Random-Split Reference`. | **Resolved.** Aligned `README.md` Table 4 and `docs/EXPERIMENTAL_RESULTS_V5.md` §3 verbatim with `Table 4` CSV. |
 
 ---
 
-## 2. Repository Inconsistencies (Verify Before Reconciling)
+## 3. Existing Figures Updated (`scripts/render_publication_diagrams.py`)
 
-From [`PROVENANCE_AND_DISCREPANCIES.md`](learning-guide/illustration_sources/docs/PROVENANCE_AND_DISCREPANCIES.md) (§B):
+Only the three flagged figures in [`results/figures/`](../results/figures/) were updated and regenerated via `python scripts/render_publication_diagrams.py --only fig02 fig08 fig10` (plus [`publication_diagrams_showcase.html`](../results/figures/publication_diagrams_showcase.html)); all other `Fig*` and `Figure*` PNGs remain untouched:
 
-| ID | Observation | Evidence | Proposed Action (Needs Owner Approval) |
-|---|---|---|---|
-| **B1** | **Split sizes mismatch.** `README.md` (`Table 1` summary), `EXPERIMENTAL_RESULTS_V5.md`, and `Table 6` caption state **2,795 / 595 / 610** (train/val/test) and `N = 610` held-out test frames. [`manifest_MANGO_audited.csv`](../results/manifests/manifest_MANGO_audited.csv) has **Train_Orig 1,949 / Val_Orig 1,334 / Test_Orig 717** (fold sizes `717 / 1,334 / 667 / 555 / 727`), and reported accuracies (`706/717 = 98.47%`, `702/717 = 97.91%`) are exact multiples of `1/717`. | [`manifest_MANGO_audited.csv`](../results/manifests/manifest_MANGO_audited.csv), [`audit.py`](../src/mango_edge_cv/audit.py) | Check printed counts in the canonical `v5` notebook and reconcile prose only after owner sign-off. (`F05` displays the manifest fold sizes `717/1,334/667/555/727`.) |
-| **B2** | **`Fig02` text vs. `audit.py`.** `Fig02` text states the pHash median threshold is computed over "63 AC coefficients". [`audit.py`](../src/mango_edge_cv/audit.py) line 36 computes `np.median(dct_mat[1:, 1:])` over **49** coefficients (excluding row 0 and column 0) and then thresholds all 64 coefficients. | `audit.py` L36–37, `Fig02` | Verify in notebook §6; update string in `scripts/render_publication_diagrams.py` if approved. |
-| **B3** | **`Fig10` hyper-parameters vs. code/notebook.** `Fig10` lists `LR C=0.35`, `SVM C=4.0 γ=scale`, `MLP α=1e-3`, `cosine-kNN k=11`. [`models.py`](../src/mango_edge_cv/models.py) L160–210 and the `v5` notebook use validation-selected `LR C`, `SVC(C=3.0, kernel='rbf', class_weight='balanced')`, `MLP(hidden_layer_sizes=(128,), alpha=0.5)`, and `kNN(n_neighbors=7, weights='distance', metric='cosine')`. | `models.py` L160–210, `Fig10`, `README.md` §5.1 | Verify and update `Fig10` text (and matching `README.md` §5.1 lines) only with owner approval. |
-| **B4** | **`Fig10` title wording.** Uses "Selective Risk **Guarantee**", which conflicts with the terminology policy (the confidence gate is a routing rule, not a correctness guarantee). | `Fig10`, [`learning-guide/README.md`](learning-guide/README.md) | Propose renaming to "Selective-Risk Trade-off" in `scripts/render_publication_diagrams.py`. |
-| **B5** | **Macro-F1 of `M10`.** `Fig08` and `Fig10` print `0.9780`, whereas `Table 3` and `Table 4` report **0.9789**. | `Fig08`, `Fig10`, `Table3`, `Table4` | Verify and align figure labels if approved. |
-| **B6** | **Legacy SVG domain-shift chart (`make_diagrams.py`).** Omitted the `20%` chance baseline and the fact that `Table 7` is a **5-class** experiment (not the 8-class setup). | [`learning-guide/make_diagrams.py`](learning-guide/make_diagrams.py) | Superseded in chapters by `F17`. |
-| **B7** | **`Fig01` and `Fig13` lock `v5_locked` values** (`21.58 ms`, `42.63%`, `v5` latency bars), disagreeing with `v8_rerun`. | `Fig01`, `Fig13` | Tied to §1 snapshot decision. |
-| **B8** | **Model size vs. runtime RAM wording.** `480.2 KB` is the serialized Stage-1 `.joblib` file size; benchmark process memory is `~1.9–2.1 GB` RSS (`Table 6`). | `Table 6` | `F18` keeps file size and process RSS separate; avoid phrasing like "480 KB RAM". |
-| **B9** | **`README.md` §4.1 HOG cell/bin wording.** `README.md` §4.1 states "`16×16` pixel blocks with `8×8` pixel cells, `8` orientation bins" (`14×14×9`). [`features.py`](../src/mango_edge_cv/features.py) `compute_hog_128` actually uses `8×8` cells of `16×16` pixels, `9` orientation bins, and `7×7 = 49` overlapping `2×2`-cell blocks (`49×36 = 1,764` D). | `features.py` L39–106, `F10` | Propose fixing `README.md` §4.1 prose with owner approval. |
-
----
-
-## 3. Existing Figures Flagged (`EXISTING_FIGURES_AUDIT.md`)
-
-All existing figures in [`results/figures/`](../results/figures/) are kept untouched. Three figures are flagged for optional text/label fixes in [`scripts/render_publication_diagrams.py`](../scripts/render_publication_diagrams.py) **pending owner approval**:
-
-- `Fig02_Specimen_Clustering_Graph_Mechanism.png` — **KEEP + FLAG (B2)** (supplemented by `F03`, `F04`)
-- `Fig08_BlockPCA_Dimensionality_Dilution_Solution.png` — **KEEP + FLAG (B5)** (supplemented by `F12`)
-- `Fig10_TwoStage_Confidence_Gate_Architecture.png` — **KEEP + FLAG (B3, B4, B5)** (supplemented by `F13`, `F14`)
+- [`Fig02_Specimen_Clustering_Graph_Mechanism.png`](../results/figures/Fig02_Specimen_Clustering_Graph_Mechanism.png) — updated pHash median wording (B2).
+- [`Fig08_BlockPCA_Dimensionality_Dilution_Solution.png`](../results/figures/Fig08_BlockPCA_Dimensionality_Dilution_Solution.png) — updated `M2` (`0.9739`) and `M10` (`0.9789`) Macro-F1 labels (B5).
+- [`Fig10_TwoStage_Confidence_Gate_Architecture.png`](../results/figures/Fig10_TwoStage_Confidence_Gate_Architecture.png) — updated Stage-1/Stage-2 hyper-parameters (B3), `"Selective-Risk Trade-off"` title (B4), and `0.9789` Macro-F1 label (B5).
 
 ---
 

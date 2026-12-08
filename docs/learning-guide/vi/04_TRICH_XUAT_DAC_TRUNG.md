@@ -35,7 +35,7 @@ Trong `compute_hog_128` ([`features.py`](../../../src/mango_edge_cv/features.py)
 2. Trong mỗi ô, mỗi pixel bỏ phiếu trọng số biên độ vào `9` bin hướng trong `[0°, 180°)` bằng nội suy tuyến tính giữa hai bin kề nhau.
 3. Gom nhóm `2×2` ô thành một khối (`block`) trượt chồng lấn 50%: có `7×7 = 49` khối, mỗi khối chứa `2 × 2 × 9 = 36` giá trị.
 4. Chuẩn hóa L2-Hys trên từng khối (chuẩn hóa L2, cắt ngưỡng `0.2`, rồi chuẩn hóa L2 lại) để giảm nhạy cảm với thay đổi ánh sáng tổng thể.
-5. Ghép `49 × 36 = 1,764` chiều. *(Lưu ý: `README.md` mục 4.1 từng ghi nhầm kích thước ô/bin; số liệu chuẩn trong `features.py` là `8×8` ô kích thước `16×16` px và `9` bin hướng.)*
+5. Ghép `49 × 36 = 1,764` chiều. *(Số liệu chuẩn trong `features.py` là `8×8` ô kích thước `16×16` px và `9` bin hướng; `README.md` mục 4.1 đã được cập nhật đồng bộ.)*
 
 <!-- BEGIN illustration F10 -->
 ![Các bước HOG với ví dụ Sobel 3×3, que hướng thật trên mỗi ô và ví dụ chuẩn hóa L2-Hys.](../assets/vi/F10_hog_edges_walkthrough.png)

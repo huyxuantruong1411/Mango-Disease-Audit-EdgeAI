@@ -138,10 +138,10 @@ $$
 D(I_i) = \text{DCT}_{2\text{D}}(I_{32}) \in \mathbb{R}^{32 \times 32}
 $$
 
-We extract the top-left $8 \times 8$ low-frequency submatrix. Excluding the DC component $(0, 0)$, the adaptive AC median threshold is computed as:
+We extract the top-left $8 \times 8$ low-frequency submatrix and compute the median of its 49 inner low-frequency coefficients (`dct[1:, 1:]`, excluding row 0 and column 0):
 
 $$
-m_{\text{AC}}(I_i) = \text{median}_{(u, v) \neq (0, 0)} D_{u,v}(I_i), \quad (u, v) \in \lbrace 0, \dots, 7 \rbrace^2
+m_{\text{AC}}(I_i) = \text{median}_{(u, v) \in \lbrace 1, \dots, 7 \rbrace^2} D_{u,v}(I_i)
 $$
 
 The 64-bit binary perceptual hash and pairwise Hamming distance are defined as:
@@ -198,17 +198,17 @@ Figure 2 demonstrates real connected components identified in [`manifest_MANGO_a
 
 **Table 1: Specimen-Identity Clustering and Split-Leakage Audit on `MangoLeafBD` ([`Table1_Dataset_Leakage_and_Group_Audit.csv`](results/tables/Table1_Dataset_Leakage_and_Group_Audit.csv))**
 
-| Class Name | Raw Images ($N$) | Unique Specimen Clusters (`d_H <= 6` or `cos_HS >= 0.992`) | Near-Duplicate / Sibling Ratio (%) | Group-Aware Train / Val / Test Images |
+| Class Name | Raw Images ($N$) | Unique Specimen Clusters (`d_H <= 6` or `cos_HS >= 0.992`) | Near-Duplicate / Sibling Ratio (%) | Group-Aware Train / Val / Test Images (`manifest_MANGO_audited.csv`) |
 | :--- | :---: | :---: | :---: | :---: |
-| `Anthracnose` | 500 | 352 | 29.60% | 347 / 72 / 81 |
-| `Bacterial_Canker` | 500 | 275 | 45.00% | 351 / 73 / 76 |
-| `Cutting_Weevil` | 500 | **31** | **93.80%** | 350 / 74 / 76 |
-| `Die_Back` | 500 | **95** | **81.00%** | 348 / 76 / 76 |
-| `Gall_Midge` | 500 | 437 | 12.60% | 350 / 75 / 75 |
-| `Healthy` | 500 | 469 | 6.20% | 350 / 75 / 75 |
-| `Powdery_Mildew` | 500 | 427 | 14.60% | 349 / 75 / 76 |
-| `Sooty_Mold` | 500 | 468 | 6.40% | 350 / 75 / 75 |
-| **Total / Global Summary** | **4,000** | **2,554** | **36.15%** (1,446 siblings) | **2,795 / 595 / 610** |
+| `Anthracnose` | 500 | 352 | 29.60% | 315 / 99 / 86 |
+| `Bacterial_Canker` | 500 | 275 | 45.00% | 360 / 64 / 76 |
+| `Cutting_Weevil` | 500 | **31** | **93.80%** | 48 / 422 / 30 |
+| `Die_Back` | 500 | **95** | **81.00%** | 70 / 353 / 77 |
+| `Gall_Midge` | 500 | 437 | 12.60% | 294 / 100 / 106 |
+| `Healthy` | 500 | 469 | 6.20% | 289 / 101 / 110 |
+| `Powdery_Mildew` | 500 | 427 | 14.60% | 281 / 94 / 125 |
+| `Sooty_Mold` | 500 | 468 | 6.40% | 292 / 101 / 107 |
+| **Total / Global Summary** | **4,000** | **2,554** | **36.15%** (1,446 siblings) | **1,949 / 1,334 / 717** |
 
 > [!IMPORTANT]
 > **Key Specimen Leakage Proof:** Under a standard 70/15/15 stratified random split, **85 out of 218 multi-image specimen clusters (39.0%) leak simultaneously into both the training and held-out test partitions**, artificially inflating reported baseline accuracy (98.88% random-split vs. 98.33% group-split; 99.00% vs. 98.47% for the two-stage system). Under our group-aware protocol, cluster overlap between train, validation, and test splits is strictly **0.0% (0 leaked clusters)**.
@@ -364,7 +364,7 @@ The resulting derivatives are shared across Branches 4, 6, and 7. All histograms
 - **Branch 1 — Foreground HSV Color Histograms & Moments (52D):** 16 Hue bins, 16 Saturation bins, 16 Value bins, plus mean and standard deviation of each channel ($16 \times 3 + 4 = 52\text{D}$).
 - **Branch 2 — Foreground CIE-LAB Color Histograms & Moments (57D):** 16 $L^{\ast}$ bins, 16 $a^{\ast}$ bins, 16 $b^{\ast}$ bins, 3 channel means, 3 channel standard deviations, and 3 skewness moments ($16 \times 3 + 9 = 57\text{D}$).
 - **Branch 3 — Fast Lookup-Table Uniform LBP (28D):** Evaluated at radii $R \in \lbrace 1, 2 \rbrace$ using a static 256-entry lookup table mapping 8-bit neighbors to uniform bins ($10 + 10 = 20\text{D}$) plus 8 spatial sub-patch entropy measures ($20 + 8 = 28\text{D}$).
-- **Branch 4 — Shared-Sobel Histogram of Oriented Gradients (1,764D):** Reuses precomputed Sobel gradient fields. Computed over $16 \times 16$ pixel blocks with $8 \times 8$ pixel cells, 8 orientation bins, and 50% block overlap ($14 \times 14 \times 9 = 1,764\text{D}$).
+- **Branch 4 — Shared-Sobel Histogram of Oriented Gradients (1,764D):** Reuses precomputed Sobel gradient fields. Computed over $8 \times 8$ cells ($16 \times 16$ pixels each), 9 orientation bins in $[0^\circ, 180^\circ)$, and $7 \times 7 = 49$ overlapping $2 \times 2$-cell blocks with L2-Hys normalization ($49 \times 36 = 1,764\text{D}$).
 - **Branch 5 — Five-Patch Spatial Grid Moments (45D):** Evaluates mean, standard deviation, and median across 5 spatial patches (top-left, top-right, bottom-left, bottom-right, and center) across RGB channels ($5 \times 3 \times 3 = 45\text{D}$).
 - **Branch 6 — Multi-Grid Chromatic-Texture Descriptors (MGCT, 50D):** $2 \times 2$ spatial grid evaluating local color entropy, gradient variance, and saturation co-occurrence.
 - **Branch 7 — Physical Image Quality Vector (7D):** A 7-dimensional descriptor combining noise, glare, luminance, sharpness, and entropy:
@@ -459,7 +459,7 @@ We formulate inference as a **Selective Confidence-Gated Cascade** ([`src/mango_
 Given $\mathbf{z} \in \mathbb{R}^{303}$, Stage 1 computes linear logits:
 
 $$
-\mathbf{s}_1(\mathbf{z}) = \mathbf{W}_1 \mathbf{z} + \mathbf{b}_1 \in \mathbb{R}^8 \quad (C = 0.35, \text{ lbfgs})
+\mathbf{s}_1(\mathbf{z}) = \mathbf{W}_1 \mathbf{z} + \mathbf{b}_1 \in \mathbb{R}^8 \quad (C \text{ tuned on Val}, \text{ lbfgs})
 $$
 
 To ensure that predicted probabilities reflect true empirical accuracy, a scalar temperature $T > 0$ is optimized on the validation split by minimizing cross-entropy Negative Log-Likelihood (NLL) without altering class rankings:
@@ -486,9 +486,9 @@ For a validation-selected confidence threshold of 0.65 (denoted $\tau = 0.65$):
 
 - **Fast Path (confidence $\ge 0.65$, 98.47% of test samples):** Immediately outputs Stage-1 prediction with zero Stage-2 computation.
 - **Slow Path (confidence $< 0.65$, 1.53% of test samples):** Selectively activates three diverse nonlinear learners:
-  - **Platt-Calibrated RBF-SVM (weight 0.55):** `SVC(kernel='rbf', C=4.0, gamma='scale')` with 3-fold sigmoid calibration.
-  - **Single-Hidden-Layer Neural MLP (weight 0.30):** `MLPClassifier(hidden_layer_sizes=(128,), activation='relu')`.
-  - **Distance-Weighted Cosine-kNN (weight 0.15):** `KNeighborsClassifier(n_neighbors=11, weights='distance', metric='cosine')`.
+  - **Platt-Calibrated RBF-SVM (weight 0.55):** `SVC(kernel='rbf', C=3.0, gamma='scale', class_weight='balanced', probability=True)`.
+  - **Single-Hidden-Layer Neural MLP (weight 0.30):** `MLPClassifier(hidden_layer_sizes=(128,), activation='relu', alpha=0.5, early_stopping=True)`.
+  - **Distance-Weighted Cosine-kNN (weight 0.15):** `KNeighborsClassifier(n_neighbors=7, weights='distance', metric='cosine')`.
 
 The combined Stage-2 posterior is softly blended with Stage 1 ($\beta = 0.70$):
 
@@ -527,13 +527,13 @@ and selective classification quality via the **Area Under the Risk–Coverage Cu
 | `Confidence-Gated (tau=0.60)` | 0.60 | False | 0.98% | 98.33% | 0.9825 | $[0.9697, 0.9921]$ | 0.0108 | 0.00160 |
 | **`Confidence-Gated (tau=0.65, Val-Selected)`** | **0.65** | **True** | **1.53%** | **98.47%** | **0.9836** | **$[0.9712, 0.9932]$** | **0.0104** | **0.00158** |
 | `Confidence-Gated (tau=0.70)` | 0.70 | False | 1.95% | 98.61% | 0.9847 | $[0.9729, 0.9940]$ | 0.0122 | 0.00157 |
-| `Confidence-Gated (tau=0.75)` | 0.75 | False | 2.23% | 98.61% | 0.9847 | $[0.9729, 0.9940]$ | 0.0120 | 0.00157 |
-| `Confidence-Gated (tau=0.80)` | 0.80 | False | 3.07% | 98.61% | 0.9847 | $[0.9729, 0.9940]$ | 0.0120 | 0.00158 |
-| **`Confidence-Gated (tau=0.85, High-Sensitivity)`** | **0.85** | **False** | **4.32%** | **98.74%** | **0.9859** | **$[0.9744, 0.9950]$** | **0.0129** | **0.00159** |
-| `Confidence-Gated (tau=0.90)` | 0.90 | False | 5.30% | 98.74% | 0.9859 | $[0.9744, 0.9950]$ | 0.0140 | 0.00159 |
-| `Confidence-Gated (tau=0.95)` | 0.95 | False | 8.23% | 98.74% | 0.9859 | $[0.9744, 0.9950]$ | 0.0152 | 0.00160 |
-| `Stage-2 Ensemble Only (Always Slow Path)` | 1.00 | False | 100.00% | 98.74% | 0.9860 | $[0.9748, 0.9950]$ | 0.0387 | 0.00164 |
-| `Random-Split Reference (tau=0.65, Overfitted)` | 0.65 | False | 1.00% | **99.00%** | **0.9900** | $[0.9806, 0.9972]$ | 0.0088 | 0.00096 |
+| `Confidence-Gated (tau=0.75)` | 0.75 | False | 2.23% | 98.61% | 0.9847 | $[0.9729, 0.9940]$ | 0.0120 | 0.00156 |
+| `Confidence-Gated (tau=0.80)` | 0.80 | False | 3.07% | 98.61% | 0.9847 | $[0.9729, 0.9940]$ | 0.0124 | 0.00157 |
+| **`Confidence-Gated (tau=0.85, High-Sensitivity)`** | **0.85** | **False** | **4.32%** | **98.74%** | **0.9859** | **$[0.9742, 0.9952]$** | **0.0144** | **0.00151** |
+| `Confidence-Gated (tau=0.90)` | 0.90 | False | 5.86% | 98.74% | 0.9859 | $[0.9742, 0.9952]$ | 0.0142 | 0.00151 |
+| `Confidence-Gated (tau=0.95)` | 0.95 | False | 7.53% | 98.74% | 0.9859 | $[0.9742, 0.9952]$ | 0.0173 | 0.00151 |
+| `Stage-2 Ensemble Only (Always Slow Path)` | 1.00 | False | 100.00% | 98.74% | 0.9859 | $[0.9742, 0.9952]$ | 0.0387 | 0.00259 |
+| `Random-Split Reference (tau=0.70, Overfitted)` | 0.70 | True | 1.50% | **99.00%** | **0.9900** | $[0.9828, 0.9963]$ | 0.0106 | 0.00046 |
 
 ---
 
@@ -563,7 +563,7 @@ Field deployment exposes camera sensors to physical degradation (thermal sensor 
 
 ### 6.2 Fair Single-Core Edge CPU Latency and Footprint Benchmark (Table 6)
 
-To ensure strict real-world comparability, all latency measurements in Table 6 were executed on an isolated single CPU thread (`OMP_NUM_THREADS=1, MKL_NUM_THREADS=1, OPENBLAS_NUM_THREADS=1`) averaged over $N = 610$ held-out test frames with 50 warm-up cycles.
+To ensure strict real-world comparability, all latency measurements in Table 6 were executed on an isolated single CPU thread (`OMP_NUM_THREADS=1, MKL_NUM_THREADS=1, OPENBLAS_NUM_THREADS=1`) averaged over $N = 717$ held-out test frames with 50 warm-up cycles.
 
 <div align="center">
   <img src="results/figures/Fig13_CPU_Latency_Breakdown_and_Edge_Footprint.png" width="94%" alt="Figure 13: CPU Latency and Footprint" />

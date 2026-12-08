@@ -307,7 +307,7 @@
       <div class="body-lg">
         1. Resize grayscale image to <strong>32&times;32</strong>.<br>
         2. Compute 2D Discrete Cosine Transform <strong>DCT(<i>I</i><sub>32</sub>)</strong>.<br>
-        3. Extract top-left <strong>8&times;8</strong> low-frequency block and threshold against the median of the 63 AC coefficients.<br>
+        3. Extract top-left <strong>8&times;8</strong> low-frequency block and threshold against the median of the 49 inner low-frequency coefficients (<code>dct[1:, 1:]</code>).<br>
         4. Captures identical leaves under re-compression, minor cropping, or brightness shifts.
       </div>
     </div>
@@ -736,7 +736,7 @@
       <div style="background: #1e293b; padding: 14px; border-radius: 9px; border-left: 5px solid #f59e0b;">
         <div style="font-size: 17px; color: #cbd5e1; font-weight: 700;">M2: HSV + LBP Only (80D)</div>
         <div style="font-size: 28px; font-weight: 900; color: #fbbf24; margin-top: 4px;">97.35% Acc</div>
-        <div style="font-size: 16px; color: #94a3b8;">Macro-F1: 0.9718 (No shape info)</div>
+        <div style="font-size: 16px; color: #94a3b8;">Macro-F1: 0.9739 (No shape info)</div>
       </div>
       <div style="background: #1e293b; padding: 14px; border-radius: 9px; border-left: 5px solid #ef4444;">
         <div style="font-size: 17px; color: #cbd5e1; font-weight: 700;">M4 / M9: Raw 2,003D Concat</div>
@@ -746,7 +746,7 @@
       <div style="background: #1e293b; padding: 14px; border-radius: 9px; border-left: 5px solid #10b981;">
         <div style="font-size: 17px; color: #cbd5e1; font-weight: 700;">M10: Proposed Block-PCA (303D)</div>
         <div style="font-size: 28px; font-weight: 900; color: #34d399; margin-top: 4px;">97.91% Acc</div>
-        <div style="font-size: 16px; color: #94a3b8;">Macro-F1: 0.9780 (p &lt; 0.0001)</div>
+        <div style="font-size: 16px; color: #94a3b8;">Macro-F1: 0.9789 (p &lt; 0.0001)</div>
       </div>
     </div>
   </div>
@@ -771,12 +771,12 @@
     </div>
     <div class="grid-2" style="align-items: center;">
       <div class="formula-block" style="margin: 0;">
-        <b>s</b><sub>1</sub>(<b>z</b>) = <b>W</b><sub>1</sub><b>z</b> + <b>b</b><sub>1</sub> &isin; &real;<sup>8</sup> &nbsp;(L2-LR, <i>C</i> = 0.35)<br>
+        <b>s</b><sub>1</sub>(<b>z</b>) = <b>W</b><sub>1</sub><b>z</b> + <b>b</b><sub>1</sub> &isin; &real;<sup>8</sup> &nbsp;(L2-LR, <i>C</i> tuned on Val)<br>
         <i>P</i><sub>1</sub>(<i>y</i>=<i>c</i> | <b>z</b>) = exp(<i>s</i><sub>1,<i>c</i></sub> / <i>T</i>*) / &Sigma;<sub><i>k</i></sub> exp(<i>s</i><sub>1,<i>k</i></sub> / <i>T</i>*)
       </div>
       <div class="body-lg">
         &bull; Optimal temperature <strong><i>T</i>* = 0.758</strong> fitted on validation split via Negative Log-Likelihood minimization.<br>
-        &bull; Achieves Expected Calibration Error <strong>ECE = 0.0094</strong> and standalone accuracy of <strong>97.91%</strong> (0.9780 Macro-F1).
+        &bull; Achieves Expected Calibration Error <strong>ECE = 0.0094</strong> and standalone accuracy of <strong>97.91%</strong> (0.9789 Macro-F1).
       </div>
     </div>
   </div>
@@ -802,9 +802,9 @@
       </div>
       <div class="body-lg" style="margin-top: 8px;">
         &bull; Routes ambiguous multi-lesion / early-stage samples to Stage-2 Nonlinear Specialist Ensemble:<br>
-        &nbsp;&nbsp;1. <strong>0.55 &times; RBF-SVM</strong> (<i>C</i> = 4.0, &gamma; = scale, Platt-calibrated)<br>
-        &nbsp;&nbsp;2. <strong>0.30 &times; MLP-128</strong> (ReLU, &alpha; = 10<sup>&minus;3</sup>, early stopping)<br>
-        &nbsp;&nbsp;3. <strong>0.15 &times; Cosine-kNN</strong> (<i>k</i> = 11, distance-weighted)
+        &nbsp;&nbsp;1. <strong>0.55 &times; RBF-SVM</strong> (<i>C</i> = 3.0, &gamma; = scale, balanced, Platt-calibrated)<br>
+        &nbsp;&nbsp;2. <strong>0.30 &times; MLP-128</strong> (ReLU, &alpha; = 0.5, early stopping)<br>
+        &nbsp;&nbsp;3. <strong>0.15 &times; Cosine-kNN</strong> (<i>k</i> = 7, distance-weighted)
       </div>
     </div>
   </div>
@@ -812,7 +812,7 @@
   <!-- Soft Posterior Blending Box -->
   <div class="panel-box" style="border-color: #0f172a; background: #f8fafc;">
     <div class="panel-title">
-      <span>Stage-2 Soft Posterior Blending &amp; Selective Risk Guarantee (Table 4)</span>
+      <span>Stage-2 Soft Posterior Blending &amp; Selective-Risk Trade-off (Table 4)</span>
       <span class="badge badge-green">98.47% Acc (@&tau;=0.65) &bull; 98.74% Acc (@&tau;=0.85)</span>
     </div>
     <div class="formula-block" style="background: #f1f5f9; border-color: #0f172a; color: #0f172a;">

@@ -15,7 +15,7 @@ In addition, the five-view shortcut audit (`Table 2`) shows that studio backdrop
 
 In `src/mango_edge_cv/audit.py` (`compute_phash_and_hsv_signature`), pairs of images within the same class are compared using two complementary rules:
 
-1. **64-bit DCT pHash:** Convert to grayscale, resize to `32×32`, compute 2D-DCT, and extract the top-left `8×8` low-frequency block. In `audit.py` line 36, the median is taken over the `49` entries `dct_mat[1:, 1:]` (excluding row 0 and column 0), and all `64` coefficients are thresholded against that median to form a 64-bit hash. Pairs match structurally if Hamming distance `≤ 6`. *(Note: existing `Fig02` text says "63 AC coefficients" — see [`../../KNOWN_ISSUES.md`](../../KNOWN_ISSUES.md)).*
+1. **64-bit DCT pHash:** Convert to grayscale, resize to `32×32`, compute 2D-DCT, and extract the top-left `8×8` low-frequency block. In `audit.py` line 36, the median is taken over the `49` entries `dct_mat[1:, 1:]` (excluding row 0 and column 0), and all `64` coefficients are thresholded against that median to form a 64-bit hash. Pairs match structurally if Hamming distance `≤ 6`. *(Note: `Fig02` has been updated from "63 AC coefficients" to `49` inner coefficients `dct[1:, 1:]` — see [`../../KNOWN_ISSUES.md`](../../KNOWN_ISSUES.md)).*
 2. **Central-60% HSV histogram cosine similarity:** Because 90°/180° rotations permute DCT coordinates while leaving interior lesion color distributions intact, the central 60% crop (`0.20..0.80`) is resized to `64×64`, converted to HSV, summarized as an L2-normalized `12×8` (96-D) Hue–Saturation histogram, and compared via cosine similarity (`≥ 0.992`).
 3. **OR adjacency rule:** Two images `i, j` in the same class are linked if `Hamming ≤ 6` **OR** `HSV cosine ≥ 0.992`.
 
@@ -41,7 +41,7 @@ Limitation note: `HSV cosine ≥ 0.992` with single-linkage clustering is permis
 
 Instead of random splitting—which leaks `39.0%` of multi-image clusters into the test split (`Table 1`)—the pipeline applies 5-fold `StratifiedGroupKFold` over `group_id`, keeping every specimen group in a single fold (`0.0%` overlap).
 
-- In [`audit.py`](../../../src/mango_edge_cv/audit.py) and [`manifest_MANGO_audited.csv`](../../../results/manifests/manifest_MANGO_audited.csv): Fold 0 (`717` images) forms `Test_Orig`, Fold 1 (`1,334` images) forms `Val_Orig`, and Folds 2–4 (`1,949` images = `667 + 555 + 727`) form `Train_Orig`. *(Note: README and `Table 1` prose list `2,795 / 595 / 610`; this discrepancy is documented in [`../../KNOWN_ISSUES.md`](../../KNOWN_ISSUES.md)).*
+- In [`audit.py`](../../../src/mango_edge_cv/audit.py) and [`manifest_MANGO_audited.csv`](../../../results/manifests/manifest_MANGO_audited.csv): Fold 0 (`717` images) forms `Test_Orig`, Fold 1 (`1,334` images) forms `Val_Orig`, and Folds 2–4 (`1,949` images = `667 + 555 + 727`) form `Train_Orig`. *(`README.md` `Table 1` and `EXPERIMENTAL_RESULTS_V5.md` have been reconciled to `1,949 / 1,334 / 717` — see [`../../KNOWN_ISSUES.md`](../../KNOWN_ISSUES.md)).*
 - **Who learns from which split:** `StandardScaler`, `BlockPCACompressor`, and Stage-1/Stage-2 classifiers are fitted strictly on `Train_Orig`; temperature `T*` and gate threshold `τ` are tuned on `Val_Orig`; `Test_Orig` is held out for final reporting.
 
 <!-- BEGIN illustration F05 -->

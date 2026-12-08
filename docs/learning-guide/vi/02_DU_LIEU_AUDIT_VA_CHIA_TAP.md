@@ -15,7 +15,7 @@ Ngoài ra, kiểm toán 5 góc nhìn (`Table 2`) còn cho thấy nền studio c�
 
 Trong `src/mango_edge_cv/audit.py` (`compute_phash_and_hsv_signature`), hai ảnh cùng lớp được so sánh qua hai tiêu chí bổ sung cho nhau:
 
-1. **pHash 64 bit (dựa trên 2D-DCT):** Ảnh được chuyển sang mức xám, thu về `32×32` và biến đổi DCT 2 chiều, lấy khối tần số thấp `8×8`. Trong code thực tế (`audit.py` dòng 36), ngưỡng trung vị được tính trên `49` hệ số `dct_mat[1:, 1:]` (bỏ hàng 0 và cột 0), sau đó so sánh toàn bộ `64` hệ số với trung vị đó để tạo chuỗi `64` bit. Hai ảnh gần nhau về cấu trúc nếu khoảng cách Hamming `≤ 6`. *(Lưu ý: `Fig02` trong repo ghi "63 AC coefficients" — xem thêm [`../../KNOWN_ISSUES.md`](../../KNOWN_ISSUES.md)).*
+1. **pHash 64 bit (dựa trên 2D-DCT):** Ảnh được chuyển sang mức xám, thu về `32×32` và biến đổi DCT 2 chiều, lấy khối tần số thấp `8×8`. Trong code thực tế (`audit.py` dòng 36), ngưỡng trung vị được tính trên `49` hệ số `dct_mat[1:, 1:]` (bỏ hàng 0 và cột 0), sau đó so sánh toàn bộ `64` hệ số với trung vị đó để tạo chuỗi `64` bit. Hai ảnh gần nhau về cấu trúc nếu khoảng cách Hamming `≤ 6`. *(Lưu ý: `Fig02` đã được cập nhật đồng bộ từ "63 AC coefficients" sang `49` hệ số `dct[1:, 1:]` — xem [`../../KNOWN_ISSUES.md`](../../KNOWN_ISSUES.md)).*
 2. **Histogram màu HSV vùng trung tâm (`60%` giữa ảnh):** Do phép xoay 90°/180° làm đổi vị trí tần số DCT nhưng không đổi phân bố màu vùng giữa lá, hàm lấy `60%` trung tâm (`0.20..0.80`), resize `64×64`, tính histogram 2D Hue×Saturation (`12×8 = 96` chiều, chuẩn hóa L2) và đo độ tương đồng cosine. Ngưỡng liên kết là `cosine ≥ 0.992`.
 3. **Luật nối OR:** Hai ảnh `i, j` trong cùng lớp được nối cạnh nếu `Hamming ≤ 6` **HOẶC** `HSV cosine ≥ 0.992`.
 
@@ -41,7 +41,7 @@ Lưu ý về giới hạn thực nghiệm: ngưỡng `HSV cosine ≥ 0.992` khá
 
 Thay vì chia ngẫu nhiên (vốn làm rò rỉ `39.0%` các cụm đa ảnh sang tập test theo `Table 1`), hệ thống dùng `StratifiedGroupKFold(n_splits=5)` theo `group_id`: toàn bộ ảnh thuộc cùng một `group_id` chỉ nằm trong đúng một fold, nên tỷ lệ rò rỉ giữa train/val/test là `0.0%`.
 
-- Trong [`audit.py`](../../../src/mango_edge_cv/audit.py) và [`manifest_MANGO_audited.csv`](../../../results/manifests/manifest_MANGO_audited.csv): Fold 0 (`717` ảnh) là `Test_Orig`, Fold 1 (`1,334` ảnh) là `Val_Orig`, và Folds 2–4 (`1,949` ảnh = `667 + 555 + 727`) là `Train_Orig`. *(Lưu ý: phần văn bản README và `Table 1` ghi `2,795 / 595 / 610`; sự khác biệt này được ghi nhận tại [`../../KNOWN_ISSUES.md`](../../KNOWN_ISSUES.md)).*
+- Trong [`audit.py`](../../../src/mango_edge_cv/audit.py) và [`manifest_MANGO_audited.csv`](../../../results/manifests/manifest_MANGO_audited.csv): Fold 0 (`717` ảnh) là `Test_Orig`, Fold 1 (`1,334` ảnh) là `Val_Orig`, và Folds 2–4 (`1,949` ảnh = `667 + 555 + 727`) là `Train_Orig`. *(`README.md` `Table 1` và `EXPERIMENTAL_RESULTS_V5.md` đã được đồng bộ về `1,949 / 1,334 / 717` — xem [`../../KNOWN_ISSUES.md`](../../KNOWN_ISSUES.md)).*
 - **Ai học từ tập nào:** `StandardScaler`, `BlockPCACompressor` và các bộ phân loại Stage 1 / Stage 2 chỉ fit trên `Train_Orig`; nhiệt độ `T*` và ngưỡng cổng `τ` chỉ chọn trên `Val_Orig`; `Test_Orig` chỉ dùng để chấm điểm cuối cùng.
 
 <!-- BEGIN illustration F05 -->

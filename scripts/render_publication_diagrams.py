@@ -18,10 +18,11 @@ Usage:
 
 from __future__ import annotations
 
+import argparse
 import base64
 import sys
 from pathlib import Path
-from typing import Dict
+from typing import Dict, Iterable
 
 import cv2
 import numpy as np
@@ -647,7 +648,7 @@ def build_showcase_html(a: Dict[str, str]) -> str:
       <div class="body-lg">
         1. Resize grayscale image to <strong>32&times;32</strong>.<br>
         2. Compute 2D Discrete Cosine Transform <strong>DCT(<i>I</i><sub>32</sub>)</strong>.<br>
-        3. Extract top-left <strong>8&times;8</strong> low-frequency block and threshold against the median of the 63 AC coefficients.<br>
+        3. Extract top-left <strong>8&times;8</strong> low-frequency block and threshold against the median of the 49 inner low-frequency coefficients (<code>dct[1:, 1:]</code>).<br>
         4. Captures identical leaves under re-compression, minor cropping, or brightness shifts.
       </div>
     </div>
@@ -1076,7 +1077,7 @@ def build_showcase_html(a: Dict[str, str]) -> str:
       <div style="background: #1e293b; padding: 14px; border-radius: 9px; border-left: 5px solid #f59e0b;">
         <div style="font-size: 17px; color: #cbd5e1; font-weight: 700;">M2: HSV + LBP Only (80D)</div>
         <div style="font-size: 28px; font-weight: 900; color: #fbbf24; margin-top: 4px;">97.35% Acc</div>
-        <div style="font-size: 16px; color: #94a3b8;">Macro-F1: 0.9718 (No shape info)</div>
+        <div style="font-size: 16px; color: #94a3b8;">Macro-F1: 0.9739 (No shape info)</div>
       </div>
       <div style="background: #1e293b; padding: 14px; border-radius: 9px; border-left: 5px solid #ef4444;">
         <div style="font-size: 17px; color: #cbd5e1; font-weight: 700;">M4 / M9: Raw 2,003D Concat</div>
@@ -1086,7 +1087,7 @@ def build_showcase_html(a: Dict[str, str]) -> str:
       <div style="background: #1e293b; padding: 14px; border-radius: 9px; border-left: 5px solid #10b981;">
         <div style="font-size: 17px; color: #cbd5e1; font-weight: 700;">M10: Proposed Block-PCA (303D)</div>
         <div style="font-size: 28px; font-weight: 900; color: #34d399; margin-top: 4px;">97.91% Acc</div>
-        <div style="font-size: 16px; color: #94a3b8;">Macro-F1: 0.9780 (p &lt; 0.0001)</div>
+        <div style="font-size: 16px; color: #94a3b8;">Macro-F1: 0.9789 (p &lt; 0.0001)</div>
       </div>
     </div>
   </div>
@@ -1111,12 +1112,12 @@ def build_showcase_html(a: Dict[str, str]) -> str:
     </div>
     <div class="grid-2" style="align-items: center;">
       <div class="formula-block" style="margin: 0;">
-        <b>s</b><sub>1</sub>(<b>z</b>) = <b>W</b><sub>1</sub><b>z</b> + <b>b</b><sub>1</sub> &isin; &real;<sup>8</sup> &nbsp;(L2-LR, <i>C</i> = 0.35)<br>
+        <b>s</b><sub>1</sub>(<b>z</b>) = <b>W</b><sub>1</sub><b>z</b> + <b>b</b><sub>1</sub> &isin; &real;<sup>8</sup> &nbsp;(L2-LR, <i>C</i> tuned on Val)<br>
         <i>P</i><sub>1</sub>(<i>y</i>=<i>c</i> | <b>z</b>) = exp(<i>s</i><sub>1,<i>c</i></sub> / <i>T</i>*) / &Sigma;<sub><i>k</i></sub> exp(<i>s</i><sub>1,<i>k</i></sub> / <i>T</i>*)
       </div>
       <div class="body-lg">
         &bull; Optimal temperature <strong><i>T</i>* = 0.758</strong> fitted on validation split via Negative Log-Likelihood minimization.<br>
-        &bull; Achieves Expected Calibration Error <strong>ECE = 0.0094</strong> and standalone accuracy of <strong>97.91%</strong> (0.9780 Macro-F1).
+        &bull; Achieves Expected Calibration Error <strong>ECE = 0.0094</strong> and standalone accuracy of <strong>97.91%</strong> (0.9789 Macro-F1).
       </div>
     </div>
   </div>
@@ -1142,9 +1143,9 @@ def build_showcase_html(a: Dict[str, str]) -> str:
       </div>
       <div class="body-lg" style="margin-top: 8px;">
         &bull; Routes ambiguous multi-lesion / early-stage samples to Stage-2 Nonlinear Specialist Ensemble:<br>
-        &nbsp;&nbsp;1. <strong>0.55 &times; RBF-SVM</strong> (<i>C</i> = 4.0, &gamma; = scale, Platt-calibrated)<br>
-        &nbsp;&nbsp;2. <strong>0.30 &times; MLP-128</strong> (ReLU, &alpha; = 10<sup>&minus;3</sup>, early stopping)<br>
-        &nbsp;&nbsp;3. <strong>0.15 &times; Cosine-kNN</strong> (<i>k</i> = 11, distance-weighted)
+        &nbsp;&nbsp;1. <strong>0.55 &times; RBF-SVM</strong> (<i>C</i> = 3.0, &gamma; = scale, balanced, Platt-calibrated)<br>
+        &nbsp;&nbsp;2. <strong>0.30 &times; MLP-128</strong> (ReLU, &alpha; = 0.5, early stopping)<br>
+        &nbsp;&nbsp;3. <strong>0.15 &times; Cosine-kNN</strong> (<i>k</i> = 7, distance-weighted)
       </div>
     </div>
   </div>
@@ -1152,7 +1153,7 @@ def build_showcase_html(a: Dict[str, str]) -> str:
   <!-- Soft Posterior Blending Box -->
   <div class="panel-box" style="border-color: #0f172a; background: #f8fafc;">
     <div class="panel-title">
-      <span>Stage-2 Soft Posterior Blending &amp; Selective Risk Guarantee (Table 4)</span>
+      <span>Stage-2 Soft Posterior Blending &amp; Selective-Risk Trade-off (Table 4)</span>
       <span class="badge badge-green">98.47% Acc (@&tau;=0.65) &bull; 98.74% Acc (@&tau;=0.85)</span>
     </div>
     <div class="formula-block" style="background: #f1f5f9; border-color: #0f172a; color: #0f172a;">
@@ -1426,7 +1427,7 @@ def build_showcase_html(a: Dict[str, str]) -> str:
 """
 
 
-def render_all_html_diagrams() -> None:
+def render_all_html_diagrams(only: Iterable[str] | None = None) -> None:
     from playwright.sync_api import sync_playwright
 
     figures_dir = REPO_ROOT / "results" / "figures"
@@ -1451,6 +1452,17 @@ def render_all_html_diagrams() -> None:
         ("#fig14-crossdataset-canonical-pose", ["Fig14_CrossDataset_Canonical_Pose_and_CORAL.png", "Figure6_Optical_Modes_and_Canonical_Pose.png"]),
         ("#fig15-eda-eight-classes", ["Fig15_EDA_MangoLeafBD_EightClass_Specimens_and_Geometry.png"]),
     ]
+
+    if only:
+        patterns = [p.lower() for p in only]
+        targets = [
+            (selector, out_names)
+            for selector, out_names in targets
+            if any(
+                pat in selector.lower() or any(pat in name.lower() for name in out_names)
+                for pat in patterns
+            )
+        ]
 
     with sync_playwright() as p:
         browser = None
@@ -1482,4 +1494,12 @@ def render_all_html_diagrams() -> None:
 
 
 if __name__ == "__main__":
-    render_all_html_diagrams()
+    parser = argparse.ArgumentParser(description="Render publication-grade HTML/PNG diagrams.")
+    parser.add_argument(
+        "--only",
+        nargs="*",
+        default=None,
+        help="Optional substring filters (e.g. fig02 fig08 fig10) to regenerate a subset of figures.",
+    )
+    args = parser.parse_args()
+    render_all_html_diagrams(only=args.only)
