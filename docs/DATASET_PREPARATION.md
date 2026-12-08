@@ -26,6 +26,20 @@ A critical finding of our Exploratory Data Analysis (`src/mango_edge_cv/eda.py`)
 - **Square `240x240` ($1,187$ images, $29.68\%$):** Dominates `Cutting_Weevil`, `Die_Back`, `Powdery_Mildew`, and `Anthracnose`.
 - **Portrait `240x320` ($499$ images), `240x245` ($462$ images), `240x293` ($310$ images):** Dominates `Bacterial_Canker` and `Healthy`.
 
+### 1.2 Visual Walkthrough: Specimen Audit and Group-Aware Splitting
+
+<!-- BEGIN illustration F03 -->
+![Steps of pHash and the HSV histogram with a table comparing five variants of one leaf.](learning-guide/assets/en/F03_phash_hsv_same_leaf.png)
+
+*Figure 3. 64-bit pHash (Hamming distance ≤ 6) and HSV colour histogram (cosine ≥ 0.992); the OR rule links two images if either passes.*
+<!-- END illustration F03 -->
+
+<!-- BEGIN illustration F05 -->
+![Random vs group split, the five fold sizes, and which component is fitted on which split.](learning-guide/assets/en/F05_split_protocol_group_kfold.png)
+
+*Figure 5. Random split leaks (39.0%); StratifiedGroupKFold keeps each group in one split (0.0%); plus a table of which component learns from which split.*
+<!-- END illustration F05 -->
+
 ---
 
 ## 2. External Cross-Dataset Benchmark: `MLDID` ($N = 3,000$, 5 Shared Classes)

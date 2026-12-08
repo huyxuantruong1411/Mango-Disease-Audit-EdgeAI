@@ -6,7 +6,7 @@ All experimental metrics in this repository are locked to **Version 5 (`v5`, `SE
 
 ## 1. Specimen-Identity Leakage Audit and Background Shortcut Quantification (Tables 1 & 2)
 
-- **Specimen-Cluster Audit (Table 1):** Across 4,000 images in `MangoLeafBD` (500 per class), dual-criterion graph clustering (pHash Hamming distance $\le 6$ or central HS cosine similarity $\ge 0.992$) identifies **2,554 unique specimen clusters** and **1,446 near-duplicate/rotated siblings (36.15%)**. Under a naive stratified random split, **85 / 218 (39.0%) of multi-image clusters leak across train and test sets**, whereas `StratifiedGroupKFold` enforces **0.0% leakage** (2,795 train / 595 validation / 610 test images).
+- **Specimen-Cluster Audit (Table 1):** Across 4,000 images in `MangoLeafBD` (500 per class), dual-criterion graph clustering (pHash Hamming distance $\le 6$ or central HS cosine similarity $\ge 0.992$) identifies **2,554 unique specimen clusters** and **1,446 near-duplicate/rotated siblings (36.15%)**. Under a naive stratified random split, **85 / 218 (39.0%) of multi-image clusters leak across train and test sets**, whereas `StratifiedGroupKFold` enforces **0.0% leakage** (1,949 train / 1,334 validation / 717 test images per [`manifest_MANGO_audited.csv`](../results/manifests/manifest_MANGO_audited.csv)).
 
 - **Five-View Shortcut Audit (Table 2):** Under the leak-free group split (12.50% random chance):
   - **Whole ROI:** achieves **98.33% Acc** (0.9833 Macro-F1).
@@ -46,7 +46,7 @@ All experimental metrics in this repository are locked to **Version 5 (`v5`, `SE
 
 - **Stage-1 Alone ($\tau_{\text{gate}} = 0.00$):** 0.0% routed, **97.91% Acc**, **0.9789 Macro-F1**, $\text{ECE} = 0.0094$, $\text{AURC} = 0.00164$.
 - **Validation-Selected Operating Point ($\tau_{\text{gate}} = 0.65$):** Routes only **1.53%** of test samples to Stage-2, achieving **98.47% Acc**, **0.9836 Macro-F1** (95% CI $[0.9712, 0.9932]$), $\text{ECE} = 0.0104$, and $\text{AURC} = 0.00158$.
-- **High-Sensitivity Operating Point ($\tau_{\text{gate}} = 0.85$):** Routes **4.32%** of test samples to Stage-2, achieving **98.74% Acc**, **0.9859 Macro-F1** (95% CI $[0.9744, 0.9950]$), and $\text{AURC} = 0.00159$.
+- **High-Sensitivity Operating Point ($\tau_{\text{gate}} = 0.85$):** Routes **4.32%** of test samples to Stage-2, achieving **98.74% Acc**, **0.9859 Macro-F1** (95% CI $[0.9742, 0.9952]$), and $\text{AURC} = 0.00151$.
 
 <div align="center">
   <img src="../results/figures/Fig11_Gate_Threshold_Sweep_and_Calibration.png" width="94%" alt="Figure 11: Gate Threshold Sweep and Calibration" />

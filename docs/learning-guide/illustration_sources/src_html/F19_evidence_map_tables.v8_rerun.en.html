@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>What each results table proves — and what it does not</title><style>
+@font-face{font-family:'InterPack';src:url('fonts/Inter-Regular.otf');font-weight:400}
+@font-face{font-family:'InterPack';src:url('fonts/Inter-Medium.otf');font-weight:500}
+@font-face{font-family:'InterPack';src:url('fonts/Inter-SemiBold.otf');font-weight:600}
+@font-face{font-family:'InterPack';src:url('fonts/Inter-Bold.otf');font-weight:700}
+@font-face{font-family:'InterPack';src:url('fonts/Inter-ExtraBold.otf');font-weight:800}
+@font-face{font-family:'MonoPack';src:url('fonts/DejaVuSansMono.ttf');font-weight:400}
+@font-face{font-family:'MonoPack';src:url('fonts/DejaVuSansMono-Bold.ttf');font-weight:700}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff}
+body{font-family:'InterPack','Inter','Segoe UI',Arial,sans-serif;color:#0f172a;font-size:20px;line-height:1.38;-webkit-font-smoothing:antialiased}
+.fig{width:1200px;padding:34px 42px 30px;background:#fff;position:relative}
+.kicker{font-size:17px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#2563eb}
+h1{font-size:39px;line-height:1.14;font-weight:800;margin:6px 0 8px;letter-spacing:-.01em}
+.sub{font-size:21px;color:#475569;margin:0 0 6px;font-weight:500}
+.rule{height:4px;background:#0f172a;border-radius:2px;margin:16px 0 22px}
+.foot{margin-top:22px;padding-top:12px;border-top:2px solid #e2e8f0;font-size:16px;color:#64748b;line-height:1.4}
+.foot b{color:#334155}
+.row{display:flex;gap:18px}.col{display:flex;flex-direction:column;gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.card{border:2.5px solid var(--c,#2563eb);background:var(--l,#eff6ff);border-radius:18px;padding:16px 20px 18px;position:relative}
+.card.flat{background:#fff}
+.card h3{margin:0 0 8px;font-size:25px;line-height:1.2;font-weight:800;color:var(--c)}
+.card h4{margin:0 0 6px;font-size:21px;line-height:1.2;font-weight:800;color:var(--c)}
+.card p{margin:6px 0}
+.card ul{margin:6px 0 0 0;padding-left:22px}.card li{margin:4px 0}
+.tone-blue{--c:#2563eb;--l:#eff6ff;--m:#bfdbfe}.tone-teal{--c:#0f766e;--l:#f0fdfa;--m:#99f6e4}
+.tone-violet{--c:#6d28d9;--l:#f5f3ff;--m:#ddd6fe}.tone-amber{--c:#b45309;--l:#fffbeb;--m:#fde68a}
+.tone-red{--c:#b91c1c;--l:#fef2f2;--m:#fecaca}.tone-green{--c:#15803d;--l:#f0fdf4;--m:#bbf7d0}
+.tone-slate{--c:#334155;--l:#f1f5f9;--m:#cbd5e1}.tone-pink{--c:#be185d;--l:#fdf2f8;--m:#fbcfe8}
+.pill{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--m,#bfdbfe);color:var(--c,#1e3a8a);font-weight:800;font-size:17px;white-space:nowrap}
+.pill.solid{background:var(--c);color:#fff}
+.badge{position:absolute;top:-14px;right:16px;padding:3px 12px;border-radius:999px;background:var(--c);color:#fff;font-weight:800;font-size:17px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;font-size:20px;flex:none}
+.mono{font-family:'MonoPack','DejaVu Sans Mono',Consolas,monospace;font-size:.88em}
+.eq{font-family:'InterPack','Inter',Arial,sans-serif;font-weight:700;font-size:20.5px;background:#fff;border:2px solid var(--m,#cbd5e1);border-left:6px solid var(--c,#2563eb);border-radius:10px;padding:8px 14px;margin:8px 0;line-height:1.5}
+.big{font-size:44px;font-weight:800;line-height:1;color:var(--c)}
+.cap{font-size:17px;color:#475569;line-height:1.3;margin-top:5px;text-align:center}
+.im{display:block;border:2px solid #94a3b8;border-radius:10px;background:#fff;image-rendering:auto}
+.im.px{image-rendering:pixelated}
+.imc{display:flex;flex-direction:column;align-items:center}
+.arrow{flex:none;display:flex;align-items:center;justify-content:center}
+.tbl{border-collapse:separate;border-spacing:0;width:100%;font-size:19px}
+.tbl th{background:#0f172a;color:#fff;text-align:left;padding:8px 12px;font-weight:700;font-size:17px}
+.tbl th:first-child{border-radius:10px 0 0 0}.tbl th:last-child{border-radius:0 10px 0 0}
+.tbl td{padding:7px 12px;border-bottom:2px solid #e2e8f0;vertical-align:middle}
+.tbl tr:nth-child(even) td{background:#f8fafc}
+.ok{color:#15803d;font-weight:800}.no{color:#b91c1c;font-weight:800}.warn{color:#b45309;font-weight:800}
+.hl{background:#fef08a;padding:0 4px;border-radius:4px}
+.muted{color:#475569}.c-blue{color:#2563eb}.c-red{color:#b91c1c}.c-green{color:#15803d}.c-amber{color:#b45309}.c-violet{color:#6d28d9}.c-teal{color:#0f766e}
+.small{font-size:17px}.tiny{font-size:16px}
+.note{border-radius:12px;padding:10px 16px;font-size:19px;background:#fffbeb;border:2px solid #fcd34d;color:#78350f}
+.note.bad{background:#fef2f2;border-color:#fca5a5;color:#7f1d1d}.note.good{background:#f0fdf4;border-color:#86efac;color:#14532d}.note.info{background:#eff6ff;border-color:#93c5fd;color:#1e3a8a}
+.cell{display:inline-block}
+sub,sup{font-size:.7em;line-height:0}
+</style></head><body><div class="fig" id="fig"><div class="kicker">Figure F19 · Evidence map</div><h1>What each results table proves — and what it does not</h1><p class="sub">Use in the defense: state the result together with its limit.</p><div class="rule"></div><table class="tbl"><tr><th></th><th>Question</th><th>Key result</th><th>Supports</th><th>Does NOT show</th></tr><tr><td><span class="tone-blue"><span class="num">1</span></span></td><td style="font-weight:700;width:190px">Is there specimen-identity leakage?</td><td style="font-size:17.5px;width:250px;font-weight:600">2,554 / 4,000 groups; random split rò 39.0%</td><td class="ok" style="font-weight:600;font-size:18px">✔ Random split is inflated; group split is needed</td><td class="no" style="font-weight:600;font-size:18px">✘ Does not prove every group is truly one leaf (heuristic thresholds)</td></tr><tr><td><span class="tone-red"><span class="num">2</span></span></td><td style="font-weight:700;width:190px">Does the model learn background shortcuts?</td><td style="font-size:17.5px;width:250px;font-weight:600">Background only 94.84% · corners 85.08% · metadata 59.14%</td><td class="ok" style="font-weight:600;font-size:18px">✔ Background/framing carries class signal (chance 12.5%)</td><td class="no" style="font-weight:600;font-size:18px">✘ Does not say how much the final model relies on it</td></tr><tr><td><span class="tone-violet"><span class="num">3</span></span></td><td style="font-weight:700;width:190px">Does each component contribute?</td><td style="font-size:17.5px;width:250px;font-weight:600">M2 97.35% → M4 86.61% → M9 92.05% → M10 97.91%</td><td class="ok" style="font-weight:600;font-size:18px">✔ Raw HOG hurts; Block-PCA recovers</td><td class="no" style="font-weight:600;font-size:18px">✘ M2 (80 D) is already near M10: the extra gain is small</td></tr><tr><td><span class="tone-teal"><span class="num">4</span></span></td><td style="font-weight:700;width:190px">Is the two-stage gate useful?</td><td style="font-size:17.5px;width:250px;font-weight:600">97.91% → 98.47% (1.53% routed)</td><td class="ok" style="font-weight:600;font-size:18px">✔ Small improvement at very low added cost</td><td class="no" style="font-weight:600;font-size:18px">✘ CIs overlap heavily; not a guarantee of correctness</td></tr><tr><td><span class="tone-green"><span class="num">5</span></span></td><td style="font-weight:700;width:190px">Robust to bad photos?</td><td style="font-size:17.5px;width:250px;font-weight:600">σ=10: 0.51 → 0.86 Macro-F1</td><td class="ok" style="font-weight:600;font-size:18px">✔ Quality gate beats Raw and always-on CLAHE</td><td class="no" style="font-weight:600;font-size:18px">✘ Simulated noise/glare on test images, not real cameras</td></tr><tr><td><span class="tone-amber"><span class="num">6</span></span></td><td style="font-weight:700;width:190px">Fast and light enough for edge?</td><td style="font-size:17.5px;width:250px;font-weight:600">27.7 ms · Stage 1 480 KB</td><td class="ok" style="font-weight:600;font-size:18px">✔ Single-thread CPU, small file</td><td class="no" style="font-weight:600;font-size:18px">✘ Not measured on phone/MCU; process RAM is ~GB</td></tr><tr><td><span class="tone-slate"><span class="num">7</span></span></td><td style="font-weight:700;width:190px">Does it work in the field?</td><td style="font-size:17.5px;width:250px;font-weight:600">99.3% → 31.3% / 41.2% (MLDID)</td><td class="ok" style="font-weight:600;font-size:18px">✔ Pose normalisation helps somewhat</td><td class="no" style="font-weight:600;font-size:18px">✘ External generalisation is still weak (chance 20%)</td></tr></table><div class="foot">Data: Tables 1–7 (v8_rerun), CSV files in results/tables. The “Does NOT show” column is this pack’s cautious reading and needs author confirmation.</div></div></body></html>
